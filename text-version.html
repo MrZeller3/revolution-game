@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You Are the Revolution</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#17202b;--soft:#4b5866;--page:#eef2f5;--sheet:#fff;--line:#b9c4ce;--tint:#1d2f5f;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:400 18px/1.55 "Source Sans 3",Arial,sans-serif}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+h1:focus,h2:focus{outline:none}
+p{margin:0 0 .9em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #f0a400;outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 56px}
+.bar{background:var(--tint);color:#fff}
+.bar>div{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px}
+.bar svg{width:46px;height:46px;flex:none}
+.bar strong{display:block;line-height:1.2}
+.bar span{font-size:16px;line-height:1.2}
+.bar button{margin-left:auto;background:none;border:2px solid #fff;border-radius:4px;padding:8px 14px;min-height:44px;font-weight:600;white-space:nowrap}
+.bar button:hover{background:#fff;color:var(--tint)}
+.home h1{font-size:clamp(32px,4.6vw,52px);padding-top:32px;max-width:24ch}
+.home .lede{font-size:21px;max-width:72ch;margin:12px 0 26px}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pick{background:none;border:0;padding:0 0 12px;text-align:left;display:flex;flex-direction:column}
+.pick svg{width:100%;max-width:200px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pick:hover svg{transform:rotate(18deg)}
+.pick b{font:700 22px/1.25 "Libre Caslon Text",Georgia,serif;margin-top:16px}
+.pick small{font-size:17px;color:var(--soft);line-height:1.4;margin-top:4px}
+.pick u{margin-top:10px;font-weight:700;text-underline-offset:4px}
+.how{margin-top:36px;border-top:2px solid var(--ink);padding-top:20px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between}
+.how p{max-width:66ch;margin:0}
+.scene{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding-top:32px;align-items:start}
+figure{margin:0;position:sticky;top:20px}
+figure img{display:block;width:100%;max-height:62vh;object-fit:contain;object-position:left top;background:#dde4ea}
+figcaption{font-size:15px;line-height:1.4;color:var(--soft);margin-top:8px}
+.noimg{border:2px dashed var(--line);padding:22px;color:var(--soft)}
+.where{font-weight:600;color:var(--tint);margin-bottom:6px}
+.scene h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:16px}
+.scene h3,.compare h3{font-size:21px;margin:26px 0 12px}
+.choice{display:block;width:100%;text-align:left;background:var(--sheet);border:2px solid #8fa0af;border-radius:4px;padding:14px 18px;margin-bottom:12px}
+.choice:hover{border-color:var(--tint);background:#f9fbfc}
+.choice b{display:block;font-size:20px;line-height:1.3}
+.choice span{color:var(--soft)}
+.verdict{display:inline-block;font-weight:700;padding:5px 12px;border-radius:3px;margin-bottom:14px}
+.verdict.r{background:var(--tint);color:#fff}
+.verdict.a{background:#d5dbe1;color:var(--ink)}
+.fact{background:var(--sheet);border:2px solid var(--tint);padding:16px 20px;margin:22px 0}
+.fact h3{margin:0 0 6px;font-size:20px}
+.fact p{margin:0}
+.go{background:var(--tint);color:#fff;border:2px solid var(--tint);border-radius:4px;padding:12px 24px;font-weight:700;font-size:19px;margin:8px 12px 0 0;min-height:48px}
+.go:hover{filter:brightness(1.2)}
+.go.plain{background:none;color:var(--tint)}
+.go.plain:hover{background:var(--sheet);filter:none}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+ul{margin:0;padding-left:20px}li{margin-bottom:8px}
+.compare h2{font-size:clamp(28px,4vw,42px);padding:34px 0 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px;background:var(--sheet)}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+thead th{background:var(--ink);color:#fff}
+td.wait{color:var(--soft)}
+ol{padding-left:24px;max-width:72ch;margin:0 0 20px}
+@media(max-width:860px){
+ .picks{grid-template-columns:1fr 1fr}
+ .scene{grid-template-columns:1fr;gap:22px;padding-top:20px}
+ figure{position:static}figure img{max-height:44vh}
+ .how{flex-direction:column}
+}
+@media(max-width:480px){.wrap{padding-left:16px;padding-right:16px;padding-bottom:40px}.bar>div{padding:10px 16px}.picks{gap:16px}.pick b{font-size:18px}.pick small{font-size:15px}.tally{grid-template-columns:1fr;gap:0}.home h1{padding-top:26px}}
+@media(prefers-reduced-motion:reduce){.pick svg{transition:none}}
+
+/* --- pictures, scenes and motion --- */
+:root{--out:cubic-bezier(.16,1,.3,1)}
+button{transition:transform .14s var(--out)}button:active{transform:scale(.98)}
+::selection{background:var(--tint);color:#fff}
+.stage{position:relative;top:0;background:var(--tint)}
+.stage div[role=img]{height:clamp(190px,25.5vw,330px);overflow:hidden}
+.stage svg{display:block;width:100%;height:100%}
+.stage figcaption{max-width:1120px;margin:0 auto;padding:9px 24px;color:#fff;font-size:16px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+.stage figcaption button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;font-weight:600;min-height:40px;white-space:nowrap;padding:0 4px}
+.stage svg [class]{transform-box:fill-box;transform-origin:center}
+.stage svg g.bob,.stage svg g.flick,.stage svg g.rise,.stage svg g.stamp{transform-origin:50% 100%}
+.mv{animation:mv var(--d,2s) var(--e,var(--out)) var(--w,0s) both}
+.go0,.stage .go{animation:go var(--d,2s) var(--e,var(--out)) var(--w,0s) both}
+.drop{animation:drop var(--d) cubic-bezier(.5,0,.9,.6) var(--w) both}
+.fd{animation:fd var(--d,.4s) ease var(--w,0s) both}.fo{animation:fo var(--d,.4s) ease var(--w,0s) both}
+.bob{animation:bob var(--d,1s) ease-in-out var(--w,0s) var(--n,6)}
+.dr{stroke-dasharray:1 1;animation:dr var(--d,1s) ease-in-out var(--w,0s) both}
+.sp{animation:sp var(--d) cubic-bezier(.2,.2,.4,1) both}
+.rise{animation:rise var(--d,.7s) var(--out) var(--w,0s) both}
+.flick{animation:flick .42s ease-in-out var(--w,0s) var(--n,16) alternate}
+.puff{animation:puff 2.6s ease-out var(--w,0s) both}
+.ring{animation:ring var(--d,.8s) ease-out var(--w,0s) both}
+.wipe{animation:wipe var(--d) linear var(--w) both}
+.fall{animation:fall 4s linear 2}.rain{animation:rain .5s linear var(--w) 14 both}
+.row{animation:row 1.1s ease-in-out var(--w) 6 alternate}
+.stamp{animation:stamp .75s cubic-bezier(.6,0,.3,1) .1s 6}
+.climb{animation:climb 8s cubic-bezier(.2,.2,.5,1) both}
+.swing{animation:swing 1.2s ease-in-out 5}.stage svg g.swing{transform-origin:50% 0}
+.fell{animation:fell 1.5s cubic-bezier(.6,0,.9,.5) .4s both}.stage svg g.fell{transform-origin:50% 100%}
+.tear{animation:tear 1.9s cubic-bezier(.4,0,.8,.6) 1.2s both}
+.quill{animation:quill 5.7s linear .3s both}
+@keyframes mv{from{transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));opacity:var(--o,1)}}
+@keyframes go{to{transform:translate(var(--x,0px),var(--y,0px));opacity:var(--o,1)}}
+@keyframes drop{from{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}12%{opacity:1}}
+@keyframes fd{from{opacity:0}}@keyframes fo{to{opacity:0}}
+@keyframes bob{50%{transform:translate(var(--bx,0px),var(--by,-4px)) rotate(var(--r,0deg))}}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sp{to{transform:rotate(var(--r))}}
+@keyframes rise{from{transform:scaleY(.1);opacity:0}}
+@keyframes flick{to{transform:scale(.9,1.14) skewX(5deg)}}
+@keyframes puff{from{transform:scale(.3);opacity:0}15%{opacity:.95}to{transform:translateY(-34px) scale(1.5);opacity:0}}
+@keyframes ring{from{transform:scale(.7);opacity:0}25%{opacity:1}to{transform:scale(1.18);opacity:0}}
+@keyframes wipe{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px -10px -10px 0)}}
+@keyframes fall{from{transform:translate(60px,-160px)}to{transform:translate(-40px,0)}}
+@keyframes rain{from{transform:translate(14px,-40px);opacity:0}40%{opacity:.9}to{transform:translate(-8px,26px);opacity:0}}
+@keyframes row{to{transform:rotate(14deg)}}
+@keyframes stamp{45%{transform:translateY(22px)}}
+@keyframes climb{from{transform:translate(-330px,74px)}}
+@keyframes swing{25%{transform:rotate(17deg)}75%{transform:rotate(-17deg)}}
+@keyframes fell{to{transform:translate(74px,2px) rotate(88deg)}}
+@keyframes tear{40%{transform:translate(8px,10px) rotate(5deg);opacity:1}to{transform:translate(70px,260px) rotate(48deg);opacity:0}}
+@keyframes quill{0%{transform:translate(250px,122px)}24%{transform:translate(905px,116px)}27%{transform:translate(250px,174px)}50%{transform:translate(950px,168px)}53%{transform:translate(250px,226px)}77%{transform:translate(870px,220px)}81%{transform:translate(690px,286px)}100%{transform:translate(1060px,290px)}}
+.alt figure img{animation:drain 1.1s ease .25s both}
+@keyframes drain{from{filter:grayscale(0)}to{filter:grayscale(1) contrast(.9)}}
+.home.first .pick svg{animation:open .9s var(--out) backwards}
+.home.first .pick:nth-child(2) svg{animation-delay:.07s}.home.first .pick:nth-child(3) svg{animation-delay:.16s}.home.first .pick:nth-child(4) svg{animation-delay:.22s}
+@keyframes open{from{transform:rotate(-110deg) scale(.8)}}
+.bar svg .new{animation:fd .5s ease var(--w) both}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;text-align:left}
+figure+figure{margin-top:22px}
+.side{position:sticky;top:20px}.side figure{position:static}.side figure img{max-height:46vh}
+.groups{display:grid;gap:16px;margin:0 0 4px}
+.group{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:start}
+.group img{display:block;width:112px;height:88px;object-fit:cover;object-position:50% 25%;background:#dde4ea}
+.group .noimg{display:none}
+.group b{display:block;font-size:19px;line-height:1.3}
+.faces{display:flex;margin-top:12px}.faces img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid #fff;background:#cfd8df;margin-right:-8px}
+dialog{border:0;padding:0;background:#10161e;color:#fff;max-width:96vw;max-height:96vh;width:fit-content}
+dialog::backdrop{background:rgba(10,14,20,.8)}
+dialog[open]{animation:pop .3s var(--out)}@keyframes pop{from{transform:scale(.96);opacity:0}}
+dialog img{display:block;max-width:96vw;max-height:78vh;margin:0 auto}
+dialog p{margin:0;padding:12px 18px;font-size:17px;max-width:70ch}
+dialog button{margin:0 18px 16px;background:#fff;color:#10161e;border:0;border-radius:4px;padding:10px 20px;font-weight:700;min-height:44px}
+@media(hover:none){.pick:hover svg{transform:none}}
+@media(max-width:860px){.side{position:static}.stage figcaption{padding:8px 16px;font-size:15px;line-height:1.35}}
+@media(prefers-reduced-motion:reduce){button{transition:none}.alt figure img,.home.first .pick svg,dialog[open]{animation:none}.alt figure img{filter:grayscale(1) contrast(.9)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="big" aria-label="Enlarged picture"></dialog>
+<script>
+const IMG={"stamp":{"q":"Parliament_Stamp_Act1765.jpg","h":"40","w":416,"c":"A newspaper notice of the Stamp Act, 1765.","a":"Printed newspaper notice about the Stamp Act."},"boone":{"q":"George_Caleb_Bingham_-_Daniel_Boone_escorting_settlers_through_the_Cumberland_Gap.jpg","h":"16","w":2000,"c":"Daniel Boone leads settlers through the Cumberland Gap. Painted by George Caleb Bingham, 1851-52.","a":"Settlers on foot and horseback move through a mountain pass."},"wheatley":{"q":"Phillis_Wheatley_frontispiece.jpg","h":"ef","w":806,"c":"Phillis Wheatley, an enslaved poet in Boston, on the opening page of her 1773 book.","a":"Engraving of Phillis Wheatley writing at a desk."},"common":{"q":"Commonsense.jpg","h":"4a","w":0,"c":"The title page of Common Sense, 1776.","a":"Printed title page of Common Sense."},"washington":{"q":"Gilbert_Stuart_Williamstown_Portrait_of_George_Washington_(cropped).jpg","h":"17","w":2357,"c":"George Washington, painted by Gilbert Stuart.","a":"Portrait of George Washington."},"peasants":{"q":"Le_Nain_Brothers_-_Peasant_Family_-_WGA12580.jpg","h":"0c","w":1073,"c":"A French peasant family, painted by the Le Nain brothers about 1640. Rural life had changed little by 1789.","a":"A peasant family in plain clothes."},"reveillon":{"q":"R%C3%A9volution_fran%C3%A7aise._Pillage_de_la_maison_et_des_ateliers_R%C3%A9veillon,_faubourg_Saint-Antoine,_le_28_avril_1789,_4%C3%A8me_arr,_G.27630_(3_of_3).jpg","h":"12","w":0,"c":"Paris workers attack the Réveillon wallpaper factory in April 1789, after rumors of wage cuts. Print from 1834.","a":"A crowd attacks a factory building in Paris."},"sieyes":{"q":"Emmanuel_Joseph_Siey%C3%A8s,_by_Jacques_Louis_David.jpg","h":"2c","w":1820,"c":"Emmanuel Joseph Sieyès, author of the 1789 pamphlet What Is the Third Estate? Painted by Jacques-Louis David.","a":"Portrait of Sieyès seated."},"womenmarch":{"q":"A_Versailles,_%C3%A0_Versailles_5_octobre_1789_-_Restoration.jpg","h":"57","w":4781,"c":"The Women's March on Versailles, October 5, 1789. Print made at the time.","a":"Armed women march with a cannon."},"rights":{"q":"Declaration_of_the_Rights_of_Man_and_of_the_Citizen_in_1789.jpg","h":"6c","w":0,"c":"The Declaration of the Rights of Man and of the Citizen, 1789. Attributed to Jean-Jacques-François Le Barbier.","a":"The Declaration shown on two stone tablets with allegorical figures."},"gouges":{"q":"Marie-Olympe-de-Gouges.jpg","h":"a2","w":364,"c":"Olympe de Gouges, painted by Alexandre Kucharski.","a":"Portrait of Olympe de Gouges."},"sugar":{"q":"Enslaved_Africans_harvesting_sugar_cane_in_a_colonial_plantation_in_the_Caribbean.jpg","h":"98","w":0,"c":"Enslaved Africans harvest sugar cane in the Caribbean. Engraving from the 1800s.","a":"Enslaved people cut sugar cane in front of a refinery."},"freewomen":{"q":"Agostino_Brunias_-_Free_Women_of_Color_with_their_Children_and_Servants_in_a_Landscape_-_Google_Art_Project.jpg","h":"79","w":4891,"c":"Free women of color on the island of Dominica, painted by Agostino Brunias in the late 1700s.","a":"Well-dressed free women of color walk with children and servants."},"capf":{"q":"Vue_du_Cap-Fran%C3%A7ais.jpg","h":"c0","w":1387,"c":"Cap-Français, the colony's busiest port. Engraving from 1791.","a":"View of the harbor town of Cap-Français."},"planter":{"q":"Agostino_Brunias_-_Planter_and_his_Wife,_with_a_Servant_-_Google_Art_Project.jpg","h":"02","w":3732,"c":"A Caribbean planter and his wife with a servant, painted by Agostino Brunias in the late 1700s.","a":"A planter and his wife with a servant."},"belley":{"q":"Girodet_le_cytoyen_Belley_1798.jpg","h":"83","w":2482,"c":"Jean-Baptiste Belley, born in Africa and once enslaved, sat in the French Convention that abolished slavery in 1794. Painted by Anne-Louis Girodet.","a":"Portrait of Jean-Baptiste Belley in the uniform of a French deputy."},"oath":{"q":"Le_Serment_des_Anc%C3%AAtres,_1823.jpg","h":"f4","w":1328,"c":"The Oath of the Ancestors, 1823. Dessalines and Pétion join forces. Painted by Guillaume Guillon-Lethière, himself the son of an enslaved mother.","a":"Two officers swear an oath together above broken chains."},"josefa":{"q":"Josefa_Ortiz,_%C3%B3leo_sobre_tela.jpg","h":"12","w":2217,"c":"Josefa Ortiz de Domínguez, who helped plan the Mexican revolt. Artist unknown, 1800s.","a":"Portrait of Josefa Ortiz de Domínguez."},"mine":{"q":"Indigenous_workers_in_a_mine_in_Potos%C3%AD,_New_Spain.jpg","h":"f6","w":900,"c":"Indigenous workers in the silver mines of Potosí, in today's Bolivia.","a":"Workers dig inside a silver mine."},"mestiza":{"q":"De_espa%C3%B1ol_e_india,_mestiza.jpg","h":"26","w":0,"c":"A casta painting by Miguel Cabrera, 1763. Its label ranks the child by her parents' ancestry.","a":"A Spanish man, an Indigenous woman and their daughter."},"mulata":{"q":"De_espa%C3%B1ol_y_negra,_mulata.jpg","h":"44","w":0,"c":"Another painting from Cabrera's casta series. Most Africans in New Spain had been brought there by force.","a":"A Spanish man, a Black woman and their daughter."},"morelos":{"q":"Retrato_del_excelent%C3%ADsimo_se%C3%B1or_don_Jos%C3%A9_Mar%C3%ADa_Morelos.png","h":"05","w":980,"c":"José María Morelos, painted in 1812 by a Mixtec artist whose name is unknown.","a":"Portrait of Morelos in a general's uniform."},"petion":{"q":"Petion_(President_d'Haiti_1807-1818).jpg","h":"6a","w":999,"c":"Alexandre Pétion, president of southern Haiti.","a":"Portrait of Alexandre Pétion in uniform."},"ayacucho":{"q":"Batalla_de_Ayacucho_by_Mart%C3%ADn_Tovar_y_Tovar_(1827_-_1902).jpg","h":"df","w":2048,"c":"The Battle of Ayacucho, 1824, painted later by Martín Tovar y Tovar.","a":"Officers on horseback raise their hats to each other while rows of soldiers stand behind them."},"tea":{"q":"The_destruction_of_tea_at_Boston_Harbor_LCCN2003664100.jpg","h":"18","w":6923,"c":"The destruction of tea at Boston Harbor. Lithograph, 1846, made more than 70 years after the event.","a":"Colonists throw chests of tea from ships into Boston Harbor while a crowd watches from the dock."},"massacre":{"q":"Boston_Massacre.jpg","h":"df","w":2689,"c":"The Boston Massacre, engraved by Paul Revere, 1770. Revere was a Patriot, and he drew it to make readers angry.","a":"A line of British soldiers fires into a crowd of Boston colonists."},"jefferson":{"q":"Official_Presidential_portrait_of_Thomas_Jefferson_(by_Rembrandt_Peale,_1800).jpg","h":"07","w":2512,"c":"Thomas Jefferson, painted by Rembrandt Peale, 1800.","a":"Portrait of Thomas Jefferson."},"valley":{"q":"Washington_at_Valley_Forge%E2%80%93December_1777%E2%80%938_MET_DP853579.jpg","h":"cf","w":2231,"c":"Washington at Valley Forge, the winter after this one. His army was cold and hungry both years.","a":"George Washington with his soldiers in winter."},"declaration":{"q":"Declaration_of_Independence_(1819),_by_John_Trumbull.jpg","h":"f9","w":3000,"c":"The drafting committee presents the Declaration to Congress. Painted by John Trumbull about 40 years later.","a":"Five men stand before a table presenting a document to the seated Continental Congress."},"delaware":{"q":"Washington_Crossing_the_Delaware_MET_DP245003FXD.jpg","h":"2c","w":3941,"c":"Washington Crossing the Delaware, painted by Emanuel Leutze, 1851.","a":"George Washington stands in a small boat crossing an icy river with his soldiers."},"yorktown":{"q":"Surrender_of_Lord_Cornwallis.jpg","h":"b8","w":3000,"c":"The British surrender at Yorktown in 1781. Painted by John Trumbull.","a":"British troops surrender between rows of French and American soldiers."},"estates":{"q":"Il_faut_esperer_que_le_jeu_se_finira_bientot._G.23828.jpg","h":"69","w":4275,"c":"A 1789 French cartoon. A peasant, the Third Estate, carries a priest and a noble on his back.","a":"Cartoon of a bent peasant carrying a clergyman and a nobleman on his back."},"tennis":{"q":"Couder_-_Le_Serment_du_Jeu_de_Paume,_20_juin_1789.jpg","h":"70","w":0,"c":"The Tennis Court Oath, painted by Auguste Couder, 1848.","a":"Deputies crowd into an indoor tennis court with their arms raised to swear an oath."},"deputy":{"q":"Labille-Guiard_Robespierre.jpg","h":"19","w":0,"c":"Robespierre in the plain black clothes of a Third Estate deputy. Based on a portrait by Adélaïde Labille-Guiard.","a":"Portrait of a young Robespierre in black."},"committee":{"q":"CommitteePublicSafetyEntrance.jpg","h":"da","w":761,"c":"The entrance to the Committee of Public Safety in 1793. Drawn in the 1800s.","a":"A guard with a pike stands by an open doorway."},"bastille":{"q":"Anonymous_-_Prise_de_la_Bastille.jpg","h":"57","w":3841,"c":"The storming of the Bastille, July 14, 1789. By 1792 the crowds had brought down the monarchy itself. Artist unknown.","a":"Crowds and smoke surround the Bastille fortress as its governor is arrested."},"louis":{"q":"Execution_of_Louis_XVI.jpg","h":"d4","w":5043,"c":"The execution of Louis XVI, January 21, 1793. The empty base once held a statue of his grandfather, Louis XV.","a":"Rows of soldiers fill a large Paris square around an empty stone base."},"robes":{"q":"Robespierre.jpg","h":"12","w":0,"c":"Maximilien Robespierre, about 1790. Artist unknown.","a":"Portrait of Robespierre in a powdered wig and striped coat."},"robesend":{"q":"Execution_de_Robespierre_full.jpg","h":"64","w":3788,"c":"The execution of Robespierre and his allies, July 28, 1794. Period print.","a":"Print of a crowded square with carts of prisoners and rows of soldiers."},"napoleon":{"q":"Bouchot_-_Le_general_Bonaparte_au_Conseil_des_Cinq-Cents.jpg","h":"44","w":1833,"c":"General Bonaparte faces angry lawmakers during his 1799 takeover. Painted by François Bouchot.","a":"Napoleon stands among shouting lawmakers as soldiers protect him."},"fire":{"q":"Vue_des_40._jours_d'incendie_des_habitations_de_la_plaine_du_cap_fran%C3%A7ais._G.29486.jpg","h":"ca","w":4733,"c":"Forty days of fire on the sugar plantations near Cap-Français, 1791. French print from the 1790s.","a":"A long line of burning plantations lights the sky behind a harbor town."},"fire2":{"q":"Fire_in_Saint-Domingo_1791,_German_copper_engraving.jpg","h":"ba","w":800,"c":"The uprising of 1791 in a German print. Most pictures of the revolt were made in Europe by people who feared it.","a":"Buildings burn while people fight in the foreground."},"general":{"q":"G%C3%A9n%C3%A9ral_Toussaint_Louverture.jpg","h":"32","w":457,"c":"General Toussaint Louverture. Print from the 1800s.","a":"Toussaint Louverture in a general's uniform."},"toussaint":{"q":"Toussaint_L'Ouverture.jpg","h":"6f","w":0,"c":"Toussaint Louverture. French engraving, about 1800. No portrait is known for certain to show his real face.","a":"Engraving of Toussaint Louverture as a general."},"constitution":{"q":"Le_1er_juillet_1801,_Toussaint-L'Ouverture_proclame_le_Gouverneur_g%C3%A9n%C3%A9ral_d'Ha%C3%AFti_en_pr%C3%A9sence_des_mandataires_l%C3%A9galement_convoqu%C3%A9s_et_sous_la_Constitution_de_la_r%C3%A9publique_d'Ha%C3%AFti_(lith._de_Villain,_r._de_S%C3%A8vres_No._11).jpg","h":"75","w":502,"c":"Louverture presents the Constitution of 1801. Lithograph made later, in the 1800s.","a":"Louverture holds up a constitution beside other leaders and a priest.","l":1},"crete":{"q":"Combat_et_prise_de_la_Cr%C3%AAte-%C3%A0-Pierrot_-_Auguste_Raffet.jpg","h":"1c","w":1395,"c":"French troops attack the fort of Crête-à-Pierrot, 1802. Drawn by Auguste Raffet, a French artist, years later.","a":"French soldiers and Haitian defenders fight hand to hand at a hilltop fort."},"dessalines":{"q":"Jean-Jaques_Dessalines_(Fondateur_de_l'Independance_d'Haiti).jpg","h":"23","w":917,"c":"Jean-Jacques Dessalines, first leader of independent Haiti. Artist unknown.","a":"Portrait of Dessalines in a general's uniform and feathered hat."},"castas":{"q":"Pintura_de_castas,_s._XVIII.jpg","h":"61","w":3000,"c":"A casta painting from New Spain (Mexico), 1700s. It ranks families by ancestry in 16 boxes. Photo: Luisalvaz, CC BY-SA 4.0.","a":"Sixteen small scenes of families, each labeled with a casta category."},"hidalgo":{"q":"Miguel_Hidalgo_con_estandarte.jpg","h":"7d","w":0,"c":"Miguel Hidalgo with the banner of the Virgin of Guadalupe. Painted by Antonio Fabrés, about 100 years later.","a":"Father Hidalgo holds a banner of the Virgin of Guadalupe."},"hidalgo2":{"q":"Miguel_Hidalgo_y_Costilla_antes_del_grito_de_Dolores,_pintura_de_Unzueta.jpg","h":"23","w":528,"c":"Father Hidalgo. Painted by Unzueta, about 1900. Image: INAH/Fototeca Nacional, uploaded by Juan Carlos Fonseca Mata, CC BY-SA 4.0.","a":"Father Hidalgo, in dark robes, speaks to a crowd with raised hands outside a church."},"bolivar":{"q":"Sim%C3%B3n_Bol%C3%ADvar_by_Jos%C3%A9_Gil_de_Castro.jpg","h":"6b","w":0,"c":"Simón Bolívar, painted by José Gil de Castro, a Peruvian artist of African descent who lived through these wars.","a":"Portrait of Simón Bolívar in a red and gold military uniform."},"sanmartin":{"q":"Portrait_of_General_Jos%C3%A9_de_San_Mart%C3%ADn_(1818).jpg","h":"b9","w":2592,"c":"General José de San Martín, painted by José Gil de Castro, 1818. Photo: bastique, CC BY-SA 2.0.","a":"Portrait of San Martín in uniform."},"andes":{"q":"San_Martin_cruzando_los_Andes.jpg","h":"29","w":1721,"c":"San Martín and O'Higgins crossing the Andes. Painted by Julio Vila y Prades, 1909. Image: uploaded by HctrJJJ1, CC BY-SA 4.0.","a":"San Martín and his officers ride along a high mountain pass."},"carabobo":{"q":"Bol%C3%ADvar_en_Carabobo.jpg","h":"c4","w":0,"c":"Bolívar at Carabobo. Painted by Arturo Michelena in the late 1800s.","a":"Bolívar on horseback at the Battle of Carabobo."}};
+
+const REVS = [
+{
+ id:"us", scene:"tea", gp:["stamp", "boone", "massacre", "wheatley"], faces:["jefferson", "washington"], name:"American Revolution", dates:"1775–1783", cols:["#1d2f5f","#ffffff","#8a1f2d"], tint:"#1d2f5f",
+ roles:"Play as Thomas Jefferson and George Washington",
+ img:"tea", whyTitle:"Why are the colonists angry?",
+ why:"Britain won the Seven Years' War in 1763, but the war left it deep in debt. Parliament decides the American colonies should help pay. The colonies have no seats in Parliament, so no one there speaks for them.",
+ groups:[
+  ["Merchants and printers","New taxes on paper, glass and tea raise their costs. They never got a vote on any of them."],
+  ["Farmers and settlers","The Proclamation of 1763 blocks them from settling land west of the Appalachians."],
+  ["People of Boston","Soldiers patrol their streets and killed five colonists in 1770. After the Tea Party, Britain closed their harbor."],
+  ["Enslaved Africans","About one in five people in the colonies is enslaved. They hear speeches about liberty that don't include them."]],
+ idea:["Natural rights","John Locke argued that people are born with rights to life, liberty and property. If a government attacks those rights, the people can replace it."],
+ steps:[
+ {who:"Thomas Jefferson",when:"Philadelphia, summer 1775",title:"Fighting has started, but nobody has declared independence",scene:"press",extra:"common",img:"massacre",
+  text:["You are Thomas Jefferson, a Virginia planter and lawyer, age 32. In April, British troops and colonial militia shot at each other at Lexington and Concord.","You have just joined the Second Continental Congress. Some delegates want peace with King George III. Others are ready for war. What should Congress do?"],
+  choices:[
+  {t:"Lay down arms and trust the king",d:"Send the militia home to prove the colonies are loyal, then ask for fairer taxes.",out:["The militia goes home. With no army facing them, British troops move out of Boston and seize weapons town by town.","Samuel Adams and John Hancock are arrested and shipped to London for treason. The taxes stay, and nobody in the colonies has the power to object."],fact:"Congress never disarmed. British commanders had already tried to seize colonial weapons and arrest leaders, so few delegates believed that giving up their only leverage would work."},
+  {t:"Ask for peace, but build an army",d:"Send the king one last petition. Put George Washington in command in case he refuses.",real:1,out:["Congress creates the Continental Army and sends the Olive Branch Petition to London. The king refuses to read it and declares the colonies in rebellion.","That refusal changes minds. Then in January 1776, Thomas Paine's pamphlet Common Sense argues in plain language that no one should be ruled by a king. Support for independence spreads."]},
+  {t:"Declare independence today",d:"Blood has been spilled. Break with Britain now, before people lose their nerve.",out:["The vote tears Congress apart. Delegates from Pennsylvania and New York say their colonies never agreed to this, and they walk out.","New England is left to fight almost alone. Britain makes separate deals with the other colonies, and the rebellion is over within a year."],fact:"In 1775 many delegates still hoped to stay in the empire, and several colonies had told them not to vote for independence. It took another year, a rejected petition and Common Sense to bring them together."}]},
+ {who:"Thomas Jefferson",when:"Philadelphia, June and July 1776",title:"You must write down why this is right",scene:"quill",img:"jefferson",after:"declaration",
+  text:["Congress picks you to draft the Declaration of Independence. You write that all men are created equal, with rights that nobody can take away.","You also attack the king for the slave trade, even though you enslave people yourself. Delegates from South Carolina and Georgia demand that you cut that part. What do you do?"],
+  choices:[
+  {t:"Cut the passage and keep everyone together",d:"All the colonies must stand united. The words about equality will stay.",real:1,out:["Congress deletes the passage, and on July 4, 1776 it approves the Declaration. Its claim that people may overthrow an unjust government will be quoted in France, Haiti and Latin America.","The cost is enormous. The new nation announces equality while keeping hundreds of thousands of people enslaved. You will enslave more than 600 people over your lifetime."]},
+  {t:"Refuse to cut it",d:"A document about liberty should condemn the slave trade, even if some colonies leave.",out:["South Carolina and Georgia walk out. Without them, the British navy gains friendly ports across the South.","Your Declaration is more honest, but fewer colonies sign it. France studies the divided rebels and decides not to risk helping them."],fact:"Jefferson gave in. He later blamed South Carolina and Georgia, and also Northern merchants who profited from the trade. The argument over slavery was postponed, and it ended in the Civil War."},
+  {t:"Claim only the rights of Englishmen",d:"Leave out equality and natural rights. Just say Parliament broke British law.",out:["Your careful legal paper persuades some lawyers in London. It inspires almost no one else.","Soldiers are not sure what they are dying for. In Paris, it reads like a family quarrel inside the British Empire, and no French money or ships arrive."],fact:"Earlier colonial protests did lean on the rights of Englishmen. Moving to natural rights, which belong to all people, let the Declaration justify leaving the empire and gave other revolutions an argument to borrow."}]},
+ {who:"George Washington",when:"Pennsylvania, December 1776",title:"Your army is falling apart",scene:"delaware",img:"valley",after:"delaware",
+  text:["Now you are George Washington. The British have chased you out of New York and across New Jersey. Men are sick, hungry and deserting.","Most of your soldiers can legally go home on December 31. Across the icy Delaware River, about 1,400 Hessians, German troops hired by Britain, hold the town of Trenton."],
+  choices:[
+  {t:"Stay put and rest until spring",d:"Keep the men you have alive. Fight again when the weather improves.",out:["December 31 comes and the soldiers pack up. You wake on New Year's Day with a few hundred men.","Without an army, Congress has nothing to bargain with. Towns across the middle colonies line up to swear loyalty to the king, and you become a wanted man."],fact:"Washington knew that waiting meant losing his army. He wrote to his family that month that without new recruits, the game was nearly up."},
+  {t:"March back and retake New York",d:"One huge victory in an open battle could end the war.",out:["Your tired men meet thousands of rested British soldiers in open ground. The line breaks within an hour.","The Continental Army is destroyed in one afternoon. The Declaration of Independence becomes a piece of evidence at a treason trial."],fact:"Washington had already lost badly around New York that summer. From then on he avoided big open battles unless he had an edge, because the revolution could survive as long as the army did."},
+  {t:"Cross the river on Christmas night",d:"Attack Trenton by surprise at dawn, through ice and sleet.",real:1,out:["You cross in the dark and catch the Hessians off guard. You capture about 900 of them and lose only a few men. Many soldiers agree to stay.","The victory keeps the war alive. After the Americans win at Saratoga in 1777, France joins the war with money, troops and a navy. In 1781, French and American forces trap the British at Yorktown."]}]},
+ {who:"George Washington",when:"Newburgh, New York, March 1783",title:"You have won, and your officers are furious",scene:"sail",extra:"washington",img:"yorktown",
+  text:["The fighting is over. Congress is broke and hasn't paid the army in months. Some officers want to march on Congress and force it to pay.","Many of them would follow you anywhere. You could become the most powerful man in America."],
+  choices:[
+  {t:"Lead the army against Congress",d:"Your men are owed their pay. Take charge until the country is stable.",out:["Congress flees and you take control, only for a little while. But there is always another emergency, and the elections are always postponed.","You are a fair ruler. The generals who come after you are not. Americans have traded a king in London for a soldier at home."],fact:"Other revolutions did end with generals in charge. Watch for Napoleon in France and Bolívar in Gran Colombia, and ask why it went differently here."},
+  {t:"Calm the officers, then go home",d:"Ask them to trust Congress. Give up command once peace is signed.",real:1,out:["You speak to the officers in person. When you put on reading glasses and say you have gone gray and nearly blind serving the country, some of them cry. The plot falls apart.","The Treaty of Paris recognizes independence in September 1783. In December you resign and go home to Virginia."]},
+  {t:"Stay out of it",d:"You sympathize with both sides. Let the officers and Congress work it out.",out:["With no word from you, the angriest officers take the lead. Troops surround Congress and leave with promises written at gunpoint.","Each state decides to keep its own army for protection. The United States breaks into thirteen nervous little countries."],fact:"The danger was real. In June 1783, a few months later, unpaid soldiers did surround the building where Congress met, and Congress left Philadelphia."}]}],
+ end:{title:"You won independence, but not for everyone",img:"declaration",
+  text:"The thirteen colonies become a republic, a country governed by elected representatives instead of a king. The Constitution and the Bill of Rights follow. In most states, though, only white men who own property can vote.",
+  gain:["Independence from Britain in 1783","A written constitution with elected leaders","A model that revolutionaries elsewhere would copy"],
+  lost:["Slavery continued and expanded until 1865","Women could not vote in national elections until 1920","Native nations lost land in a peace treaty they were not invited to discuss"]},
+ cmp:["Taxes and laws made without colonial representation","Natural rights, republicanism","Independent republic","Enslaved people, Native nations, women"]
+},
+{
+ id:"fr", scene:"women", gp:["peasants", "reveillon", "sieyes", "womenmarch"], faces:["robes"], name:"French Revolution", dates:"1789–1799", cols:["#1f3fa8","#ffffff","#c8202f"], tint:"#1f3fa8",
+ roles:"Play as Maximilien Robespierre",
+ img:"estates", whyTitle:"Why are the French angry?",
+ why:"French society is split into three estates. The clergy are the First, the nobles are the Second, and everyone else, about 98 percent of the people, is the Third. The king is nearly bankrupt, partly from paying for the American Revolution.",
+ groups:[
+  ["Peasants","They pay taxes to the king, fees to their lord and a tithe to the Church. Nobles and clergy escape most taxes."],
+  ["City workers","Bad harvests have pushed up the price of bread until it eats more than half of a laborer's pay."],
+  ["Lawyers, doctors and merchants","This group, the bourgeoisie, has money and education. Birth still keeps them out of the top jobs."],
+  ["Women","Feeding the family falls on them when bread runs short, and they have no political voice at all."]],
+ idea:["Popular sovereignty","Enlightenment writers such as Rousseau argued that power belongs to the people, not to a king chosen by God."],
+ steps:[
+ {who:"Maximilien Robespierre",when:"Versailles, June 20, 1789",title:"The king has locked you out",scene:"bastille",extra:"rights",img:"deputy",after:"tennis",
+  text:["You are Maximilien Robespierre, a 31-year-old lawyer elected by the Third Estate. The king called the Estates-General to fix his debts, but each estate gets one vote. The clergy and nobles can always beat you, two to one.","The Third Estate has renamed itself the National Assembly. This morning its members find the meeting hall locked and guarded by soldiers."],
+  choices:[
+  {t:"Meet on the tennis court and swear an oath",d:"Promise not to separate until France has a constitution.",real:1,out:["Nearly every deputy swears the Tennis Court Oath. The king backs down and tells the other estates to join you, but he also gathers troops near Paris.","On July 14, Parisians storm the Bastille, a royal fortress and prison, to get gunpowder. In August the Assembly ends feudal privileges and issues the Declaration of the Rights of Man and of the Citizen."]},
+  {t:"Go home and wait for the king",d:"He called this meeting. Give him time to reopen the hall.",out:["The king thanks you for your patience and dissolves the Estates-General. The nobles keep their tax privileges.","By winter, bread costs even more. The riots come anyway, but now nobody is there to turn the anger into law, and the army clears the streets."],fact:"The deputies feared exactly this. Staying together gave them strength, because the king could not close an assembly that refused to leave."},
+  {t:"Accept the old voting rules for a tax deal",d:"Let each estate keep one vote if the nobles promise to pay a little more.",out:["The nobles agree to a small tax, then vote two to one against every other reform. Feudal fees stay in place.","Voters back home feel betrayed. When peasants start burning manor houses, they burn the homes of Third Estate deputies too."],fact:"How to vote was the heart of the fight. The Third Estate spoke for about 98 percent of France, and voting by estate meant it would lose every time."}]},
+ {who:"Maximilien Robespierre",when:"Paris, December 1792",title:"What should happen to the king?",scene:"sunset",img:"bastille",after:"louis",
+  text:["Louis XVI tried to escape France in 1791 and was caught. After an uprising in August 1792, France became a republic. Austria and Prussia are at war with you and want the king back on his throne.","Secret letters show that Louis was working against the Revolution. You sit in the National Convention, which is now his judge."],
+  choices:[
+  {t:"Send him into exile",d:"Show mercy. Ship him to America and move on.",out:["Louis sails away, and within a year he is in Vienna. Nobles and foreign armies now have a living king to fight for.","Royalist revolts break out in his name across the west of France. People call you the man who let him go."],fact:"Thomas Paine, who had a seat in the Convention, really did suggest sending Louis to America. Most deputies feared that a living king would always be a rallying point."},
+  {t:"Let the people vote on his fate",d:"You believe in popular sovereignty, so ask the whole country.",out:["The vote takes weeks, and every village splits into two camps. In the west, priests urge people to spare the king. In Paris, crowds attack anyone who says the same.","By the time the votes are counted, France is fighting a civil war as well as a foreign one."],fact:"Moderates called Girondins did propose a national vote. Robespierre argued against it, saying it would spread civil war, and the Convention turned it down."},
+  {t:"Put him to death",d:"You once opposed the death penalty. Now you say the king must die so the country can live.",real:1,out:["The Convention votes for death by a narrow margin. On January 21, 1793, Louis is guillotined in front of a huge crowd.","The rulers of Europe are horrified. Soon Britain, Spain and the Dutch are at war with France too. In the west, peasants in the Vendée rebel against the draft and the attacks on their Church."]}]},
+ {who:"Maximilien Robespierre",when:"Paris, September 1793",title:"The Revolution is surrounded",scene:"list1",extra:"gouges",img:"committee",
+  text:["Foreign armies are invading. Whole regions are in revolt. A radical leader, Marat, has been stabbed in his bath. Hungry crowds fill the Convention and demand action.","You now sit on the Committee of Public Safety, a group of twelve men with emergency powers. How will you save the Republic?"],
+  choices:[
+  {t:"Give command to a strong general",d:"Civilians argue too much. Let a soldier restore order.",out:["The general wins two quick battles and marches to Paris to accept your thanks. He does not leave.","The Convention is dismissed at bayonet point. The Republic is one year old, and it is already over."],fact:"Robespierre had warned for years that war would produce a military dictator. He was right, but early. Napoleon took power in 1799."},
+  {t:"Use terror against enemies of the Revolution",d:"Arrest suspects, cap bread prices and draft a huge army.",real:1,out:["It works, at a terrible price. Bread prices are capped, hundreds of thousands of men are drafted, and the invaders are pushed back.","But the Law of Suspects lets people be arrested for what they say. About 17,000 are officially executed, and many more die in prison or without a trial. Among the dead is Olympe de Gouges, who wrote that women deserve equal rights.","In February 1794 the Convention also abolishes slavery in French colonies, pushed by a revolution in Saint-Domingue."]},
+  {t:"End the emergency and hold elections",d:"The new constitution of 1793 promises a vote to nearly every man. Use it now.",out:["You keep your principles. But the rebel cities do not vote, and the invading armies do not wait.","Austrian troops reach Paris before the ballots are counted. The old king's brother rides in behind them."],fact:"The Constitution of 1793 was approved by voters and then put on hold until peace came. It was never used. Historians still argue about whether the Terror saved the Republic or destroyed it."}]},
+ {who:"Maximilien Robespierre",when:"Paris, July 26, 1794",title:"Everyone is afraid, including your friends",scene:"list2",img:"robes",after:"robesend",
+  text:["French armies are winning, so many people ask why the executions are speeding up. In April you sent your old friend Danton to the guillotine because he wanted to slow the Terror down.","You have been ill and absent for weeks. Today you stand up to speak. You believe there are traitors inside the Convention itself."],
+  choices:[
+  {t:"Resign and call for an end to the Terror",d:"Say the danger has passed. Close the courts and step down.",out:["There is stunned silence, then relief, then anger. Families of the dead want someone to pay, and you are no longer protected.","You are tried in the court you helped build. You may have shortened the Terror, but it doesn't save your life."],fact:"Robespierre never made this offer. Danton and his allies had asked for mercy that spring, and they were executed for it. By July it was dangerous for anyone to suggest stopping."},
+  {t:"Warn of traitors but don't name them",d:"Tell them a purge is coming. Let the guilty worry.",real:1,out:["Now every person in the room thinks he might be next. Your enemies spend the night making a deal.","The next day they shout you down and order your arrest. On July 28, 1794, you are guillotined without a trial in front of a cheering crowd. The laws you supported made that possible."]},
+  {t:"Name every traitor out loud",d:"Read the list. Those who aren't on it can breathe easily.",out:["The people on your list are arrested that night, and you win the week.","But everyone else now knows how easily a name can be added. A month later a new list goes around, and yours is the first name on it."],fact:"Members shouted for him to name names, and he refused. That refusal scared so many people at once that they joined forces against him."}]}],
+ end:{scene:"empire",title:"You lost your life, and the Republic lost its way",img:"napoleon",
+  text:"After your death the Terror winds down. A weak five-man government called the Directory follows. In 1799 General Napoleon Bonaparte seizes power, and in 1804 he crowns himself emperor. France overthrew a king and ended up with an emperor 15 years later.",
+  gain:["Feudal dues and noble tax privileges were abolished","Equality before the law for men, later written into Napoleon's Code","The idea of citizens and nations spread across Europe"],
+  lost:["Tens of thousands died in the Terror and civil war","Democracy gave way to Napoleon's rule","Women were shut out of politics and lost rights under Napoleon's Code"]},
+ cmp:["Unfair taxes, hunger and privilege based on birth","Liberty, equality, popular sovereignty","Republic, then Terror, then Napoleon","Women, the poor, political opponents"]
+},
+{
+ id:"ht", scene:"cane", gp:["sugar", "freewomen", "capf", "planter"], faces:["general", "dessalines"], name:"Haitian Revolution", dates:"1791–1804", cols:["#1b2a6b","#c4162a","#1b2a6b"], tint:"#a81226",
+ roles:"Play as Toussaint Louverture and Jean-Jacques Dessalines",
+ img:"fire", whyTitle:"Why are people in Saint-Domingue angry?",
+ why:"Saint-Domingue, now Haiti, is France's richest colony. It grows much of the world's sugar and coffee. That wealth comes from about 500,000 enslaved people, roughly nine out of every ten people who live there.",
+ groups:[
+  ["Enslaved Africans","Overwork, hunger and torture kill so many that planters keep buying more captives. Most were born free in Africa."],
+  ["Free people of color","Some own land and are well educated. Laws still bar them from public office and many professions because of race."],
+  ["Poor whites","They resent the rich planters, and they resent free people of color who have more money than they do."],
+  ["Rich planters","They want to trade with any country and run the colony themselves, without changing slavery."]],
+ idea:["The Rights of Man","In 1789 France declared that men are born free and equal in rights. In Saint-Domingue, enslaved people asked why that did not mean them."],
+ steps:[
+ {who:"Toussaint Louverture",when:"Northern plain, late 1791",title:"The plantations are burning",scene:"fire",img:"fire2",after:"toussaint",
+  text:["You are Toussaint, about 50 years old. You were born into slavery and have been free for around 15 years. You can read, you know how to use healing plants, and you manage horses at the Bréda plantation.","In August, after a secret ceremony at Bois Caïman, tens of thousands of enslaved people rose up. Hundreds of plantations are in ashes. What will you do?"],
+  choices:[
+  {t:"Join the rebels and train an army",d:"Get your family to safety, then bring discipline and strategy to the uprising.",real:1,out:["You help the plantation manager's family escape, send your own family to safety, and join the rebels as a doctor and adviser.","Soon you lead your own troops. You drill them in European tactics and in ambush. People start calling you Louverture, the opening, perhaps because you always find a gap in the enemy's lines."]},
+  {t:"Stay and protect the plantation",d:"You are already free. Don't risk that for a rebellion that may fail.",out:["Both sides distrust you. Rebels call you a traitor. Planters see a Black man with influence and decide you are a spy.","The plantation burns anyway. Without skilled leaders, the rebels split into rival bands, and colonial troops defeat them one at a time."],fact:"Louverture did stay for a few weeks, which shows how hard the choice was. Free people of color, including some who enslaved others, landed on every side of this war."},
+  {t:"Attack Cap-Français right now",d:"Don't stop to train. Throw everyone at the main city while it is in shock.",out:["Thousands charge toward cannons carrying machetes and sharpened poles. The slaughter is terrible.","Survivors scatter into the mountains. Planters take revenge on people who had nothing to do with the attack."],fact:"Rebels did suffer heavy losses near the city in 1791. Their success came later, from guerrilla warfare: ambushes, mountain bases and trained units such as Louverture's."}]},
+ {who:"Toussaint Louverture",when:"Spring 1794",title:"Three empires want the island",scene:"flags",extra:"belley",img:"toussaint",
+  text:["France is at war with Spain and Britain. Spain holds the other half of the island and has given you weapons and a general's rank. Britain has invaded, invited by the planters.","Now news arrives. French officials in the colony freed the enslaved in 1793, and the government in Paris has abolished slavery in every French colony. Whose side will you take?"],
+  choices:[
+  {t:"Stay with Spain",d:"They armed you and made you a general. Keep your word.",out:["Spain thanks you and keeps slavery going in all its colonies. Your own soldiers ask what they are fighting for, and they begin to slip away.","When France and Spain make peace, Spain hands you over as part of the deal."],fact:"Spain offered freedom to people who fought for it, but it never offered to end slavery. In 1795 it gave its half of the island to France."},
+  {t:"Join the British",d:"They have the strongest navy in the world. Back the likely winner.",out:["The British welcome you, along with the planters who invited them. Within months, slavery returns wherever the British flag flies.","You are a well-paid officer guarding the system you were born into."],fact:"Britain invaded partly to protect slavery, because it feared that the revolt would spread to Jamaica. It lost thousands of soldiers to disease and fighting, and left in 1798."},
+  {t:"Switch to France",d:"It is the only empire that has ended slavery. Bring your army over.",real:1,out:["You change sides, and the war changes with you. Your troops drive out the Spanish, and by 1798 the British leave too.","You become the most powerful person in the colony. You keep the French flag flying, but you make your own deals with Britain and the United States."]}]},
+ {who:"Toussaint Louverture",when:"Port-au-Prince, 1801",title:"You rule the island. Now what?",scene:"fleet",img:"general",after:"constitution",
+  text:["Slavery is gone, but ten years of war have wrecked the economy. You need sugar and coffee exports to buy weapons, because you don't trust France's new ruler, Napoleon Bonaparte.","Formerly enslaved people want their own land. They never want to work on a plantation again."],
+  choices:[
+  {t:"Declare full independence",d:"Cut ties with France before Napoleon can act.",out:["You raise your own flag. Within weeks you have no friends. Britain and the United States, both slaveholding powers, refuse to recognize a free Black nation.","With your ports blocked, Napoleon's fleet arrives to find your army short of powder."],fact:"Louverture stopped just short of independence because he knew how alone the island would be. After 1804, that is what happened. The United States did not recognize Haiti until 1862."},
+  {t:"Break up the plantations into small farms",d:"Give families the land they worked.",out:["People celebrate. They grow food for their families and sell a little coffee.","Sugar exports collapse, and so does the money for guns. When the French fleet appears, soldiers love you, but they have very little to fire."],fact:"This is what most people wanted. Later leaders did divide up land, and Haiti became a country of small farmers. The hard question was how to pay for defense at the same time."},
+  {t:"Write a constitution and keep the plantations running",d:"Ban slavery forever, but require people to work the fields for a share of the crop.",real:1,out:["Your constitution of 1801 abolishes slavery for good. It also makes you governor for life. Exports begin to recover.","But field workers cannot leave their plantations, and soldiers enforce the rule. To many it feels too much like slavery. When they rebel, you have your own adopted nephew, General Moïse, shot.","In France, Napoleon reads your constitution and sends a huge army to remove you."]}]},
+ {who:"Toussaint Louverture",when:"Ennery, June 1802",title:"A friendly letter from a French general",scene:"tree",img:"crete",
+  text:["Napoleon's brother-in-law, General Leclerc, landed in February with more than 20,000 soldiers. After months of brutal fighting, your generals changed sides one by one, and you agreed to a truce. You live quietly on your farm.","Now General Brunet writes to invite you to a meeting. He promises that you will not find a more sincere friend."],
+  choices:[
+  {t:"Go to the meeting",d:"Refusing would look like rebellion. You have his word.",real:1,out:["It is a trap. Soldiers seize you, and a ship carries you to France with your family. You never see the island again.","You say that they have cut down only the trunk of the tree of liberty, and that it will grow back because its roots are deep and many. You die in a freezing mountain prison on April 7, 1803."]},
+  {t:"Slip away to the mountains",d:"Trust no one. Start the war again tonight.",out:["You reach the hills with a few hundred men. But you are tired and sick, and your best generals now wear French uniforms.","Dessalines himself is ordered to hunt you down. You die in the rain on a mountain path, months before the island is ready to rise again."],fact:"Guerrilla bands kept fighting in the mountains all through 1802, without Louverture. The wider revolt began only when people learned that France had brought back slavery on other islands."},
+  {t:"Send an officer in your place",d:"Find out what Brunet really wants before you risk yourself.",out:["Your officer does not come back. Leclerc announces that you have broken the truce.","Troops surround your farm at dawn. Your caution bought you two days, and it cost your friend his life."],fact:"Leclerc had orders from Napoleon to remove the Black generals, starting with Louverture. He was going to be arrested one way or another."}]},
+ {who:"Jean-Jacques Dessalines",when:"October 1802",title:"The truth comes out",scene:"newflag",extra:"oath",img:"dessalines",
+  text:["Now you are Jean-Jacques Dessalines. You were enslaved until the revolution, and your back still carries the scars. You joined the French after the truce and have been fighting your own people for them.","Then news arrives from Guadeloupe. France has restored slavery there. Yellow fever is killing French soldiers by the thousands."],
+  choices:[
+  {t:"Negotiate to govern under the French flag",d:"Offer peace if France promises never to bring slavery back.",out:["The French sign the promise and wait for fresh troops. In spring the ships arrive.","They arrest every officer who signed. The promise was worth as much as the one made to Louverture."],fact:"France had already broken its word to Louverture, and Napoleon had approved a law in May 1802 that kept slavery in other French colonies. Few officers were willing to trust another promise."},
+  {t:"Unite everyone against the French",d:"Join with Alexandre Pétion and the free people of color. Fight for full independence.",real:1,out:["Black and mixed-race officers unite under you. In 1803, according to tradition, you rip the white strip out of the French flag and join the blue and the red.","On November 18, 1803, your army wins the Battle of Vertières. On January 1, 1804, you declare independence and bring back the island's Indigenous name, Haiti."]},
+  {t:"Stay loyal to the French army",d:"They are still the stronger side, and they pay you well.",out:["For a while you live in comfort. Then the order comes to disarm all Black soldiers, then the Black officers, then you.","By the next year the sugar mills are running again, with the same whips."],fact:"Leclerc wrote to Napoleon in October 1802 that France would have to destroy much of the Black population to win. Officers who stayed loyal were in danger as well."}]}],
+ end:{scene:"debt",title:"You won freedom, and the world made you pay for it",
+  text:"Haiti becomes the first nation to abolish slavery for good, and the only one founded by a successful slave revolution. The victory is bloody. In 1804 Dessalines orders the killing of most of the French people who remain, then makes himself emperor. His own officers assassinate him in 1806.",
+  gain:["Slavery ended by the people who had been enslaved","Independence from France in 1804","Hope for enslaved people, and fear for slaveholders, across the Americas"],
+  lost:["Well over 100,000 people died in the fighting and its aftermath","Other nations isolated Haiti, and the United States waited until 1862 to recognize it","In 1825 France forced Haiti to pay 150 million francs for lost property, including the people it had enslaved"]},
+ cmp:["Slavery, racial laws and extreme violence","Freedom from slavery, racial equality","Independent Black-led nation, then isolation and debt","Field workers still tied to plantations"]
+},
+{
+ id:"la", scene:"silver", gp:["josefa", "mine", "mestiza", "mulata"], faces:["hidalgo", "bolivar", "sanmartin"], name:"Latin American Revolutions", dates:"c. 1808–1826", cols:["#e2a300","#17408b","#b81c2c"], tint:"#8a5a00",
+ roles:"Play as Miguel Hidalgo, Simón Bolívar and José de San Martín",
+ img:"castas", whyTitle:"Why are people in Spanish America angry?",
+ why:"Spain has ruled for about 300 years. A person's rank depends on birthplace and ancestry, and people born in Spain hold most of the top posts. In 1808 Napoleon invades Spain and removes King Ferdinand VII. Across the colonies people ask who is in charge now.",
+ groups:[
+  ["Creoles","People of Spanish descent born in the Americas. They are rich and educated, but peninsulares, born in Spain, get the best jobs."],
+  ["Indigenous peoples","They pay a special tax called tribute, work under harsh conditions and keep losing land to big estates."],
+  ["Mestizos and other castas","The casta system ranks people of mixed ancestry. It limits their jobs, their schooling and even their clothes."],
+  ["Enslaved Africans","They work in mines, in homes and on plantations. Many have heard about Haiti."]],
+ idea:["Nationalism","The belief that a people with a shared home and history should govern itself. Creoles began to call themselves Americans instead of Spaniards."],
+ steps:[
+ {who:"Miguel Hidalgo",when:"Dolores, Mexico, September 16, 1810",title:"Your plot has been discovered",scene:"bell",img:"hidalgo2",after:"hidalgo",
+  text:["You are Father Miguel Hidalgo, a 57-year-old creole priest. You read banned Enlightenment books and have taught local people to make pottery, wine and silk, which Spain restricts.","You and your friends were planning a revolt for later this year. Before dawn a rider warns you that the Spanish know, and arrests have begun."],
+  choices:[
+  {t:"Escape north tonight",d:"Reach the United States, raise money and come back stronger.",out:["You cross the border and write letters. Officials there are polite and careful, and nobody sends an army.","In Mexico your friends are executed. Villagers hear that the priest ran. The revolt waits ten years, and then it is led by wealthy men who change very little."],fact:"Hidalgo's allies did discuss running. He reportedly told them that they were lost, and that there was nothing to do but go and seize the Spaniards."},
+  {t:"Ring the church bell and call the people",d:"You have no army, only your parish. Ask them to rise up now.",real:1,out:["You ring the bell and call for an end to bad government. This is the Grito de Dolores, the Cry of Dolores. Mexico still celebrates it every September 16.","Indigenous and mestizo farmers join by the thousands, carrying tools, slings and a banner of the Virgin of Guadalupe. Within weeks you have tens of thousands of followers."]},
+  {t:"Act normal and keep to the plan",d:"The warning might be wrong. Say Mass as usual.",out:["Soldiers arrive halfway through the service. Your pottery workshop turns out to be full of spearheads.","You are tried quietly and shot quietly. Nobody rings a bell."],fact:"The warning was real. Josefa Ortiz de Domínguez, a conspirator whose husband was a local official, got the message out even after she was locked in her room."}]},
+ {who:"Miguel Hidalgo",when:"Outside Mexico City, October 30, 1810",title:"The capital is within reach",scene:"retreat",extra:"morelos",img:"hidalgo",
+  text:["You have just beaten a Spanish force at Monte de las Cruces. About 80,000 people follow you, but few have guns and losses were heavy.","In Guanajuato your followers killed hundreds of Spaniards and creoles and looted the city. Many creoles who wanted independence now fear you more than they fear Spain."],
+  choices:[
+  {t:"Turn back and regroup",d:"You are low on ammunition, and you dread another massacre.",real:1,out:["Your followers are confused, and thousands go home. In Guadalajara you abolish slavery and the Indigenous tribute, but in January 1811 a smaller, trained Spanish army crushes you at Calderón Bridge.","You are betrayed, captured and executed on July 30, 1811. Another priest, José María Morelos, carries on the fight. Mexico wins independence in 1821, led by conservative creoles."]},
+  {t:"Storm Mexico City",d:"Finish it now, while the Spanish are shaken.",out:["You break in. For three days nobody is in control, including you. Creole families flee or take up arms beside the Spanish.","A trained army arrives to find your followers scattered through the streets. The capital was never as hard to take as it was to hold."],fact:"Why Hidalgo turned back is still debated. He may have feared looting, a lack of ammunition or the Spanish troops on their way. Some of his own officers never forgave him."},
+  {t:"Win over the creoles by dropping land reform",d:"Promise the wealthy that nothing will change except who rules.",out:["A few creole officers join you. But farmers who came to get their land back hear about the deal, and they leave at night.","You are left with a respectable committee and no army. It surrenders by Christmas."],fact:"This tension ran through every Latin American revolution. Creoles wanted political power, while Indigenous and mestizo people often wanted social change. In 1821 the creole version won."}]},
+ {who:"Simón Bolívar",when:"Haiti, early 1816",title:"You have lost twice and need a friend",scene:"voyage",extra:"petion",img:"bolivar",
+  text:["Now you are Simón Bolívar, a rich creole from Caracas, age 32. You have helped to found two Venezuelan republics, and both were destroyed. Many poor, Black and mixed-race Venezuelans fought for Spain, because your republics were run by slaveholders.","You arrive in Haiti with almost nothing. President Alexandre Pétion will give you ships, guns and soldiers on one condition. You must free the enslaved people in the lands you liberate."],
+  choices:[
+  {t:"Wait for help from Britain",d:"Britain wants to trade with Latin America. Hold out for a stronger ally.",out:["British officials send warm letters and no ships, because Britain is officially Spain's ally.","Two years later you are still writing letters. In Venezuela people have stopped expecting you."],fact:"Bolívar did ask Britain for help from Jamaica in 1815 and got nothing official. Thousands of British and Irish volunteers joined him later, after he had begun to win."},
+  {t:"Refuse the condition",d:"Your fellow planters will never support you if you end slavery.",out:["Pétion wishes you luck and nothing else. You sail home with two small boats.","The planters cheer you, but there aren't many of them. Once again the people they enslave have no reason to fight for you, and the third republic lasts a month."],fact:"Bolívar had learned from his defeats. A revolution for creoles alone was too small to win."},
+  {t:"Accept, and promise to end slavery",d:"Take the help. Widen the revolution beyond creoles like you.",real:1,out:["Haiti, the nation born from a slave revolt, helps launch the freedom of South America. You free the people you enslaved yourself and offer freedom to those who join the army.","In 1819 you lead your troops over the freezing Andes and win at Boyacá. But you can't keep your whole promise. Congress, full of slaveholders, votes only for gradual abolition, and slavery lasts until the 1850s."]}]},
+ {who:"José de San Martín",when:"Mendoza, Argentina, January 1817",title:"The mountains are in the way",scene:"andes",img:"sanmartin",after:"andes",
+  text:["Now you are José de San Martín, a general born in what is now Argentina and trained in Spain. Argentina is free, but it won't be safe while Spain holds Chile and Peru.","You have spent two years building the Army of the Andes. It has about 5,000 men, and a large share of them were enslaved until they enlisted."],
+  choices:[
+  {t:"Attack Peru through the highlands",d:"Take the usual road north through what is now Bolivia.",out:["The Spanish have beaten three armies on this road, and they are ready for a fourth. Thin air and long supply lines do the rest.","Your army is worn down before it ever sees Lima. Argentina itself is now open to attack."],fact:"Armies from Buenos Aires really had failed on this route again and again. That is why San Martín looked for another way."},
+  {t:"Cross the Andes into Chile",d:"Take an army over passes higher than 12,000 feet, where Spain will not expect it.",real:1,out:["The crossing takes about three weeks. Hundreds of men and thousands of mules and horses die from cold and altitude.","You surprise the Spanish and win at Chacabuco, then secure Chile with Bernardo O'Higgins. You sail to Peru and declare its independence in 1821.","In 1822 you meet Bolívar alone at Guayaquil. No one knows exactly what was said. Afterward you give up power and leave for Europe, and Bolívar finishes the war."]},
+  {t:"Defend Argentina and wait",d:"You are free already. Don't gamble your only army.",out:["The quiet lasts two years. Ferdinand VII is back on his throne, and he sends fresh troops to Chile and Peru.","They come over the mountains toward you. The surprise you could have had is theirs."],fact:"San Martín believed that no part of South America would be safe until Spain lost Peru, the center of its power on the continent."}]},
+ {who:"Simón Bolívar",when:"Bogotá, 1828",title:"You beat Spain. Can you hold it together?",scene:"split",extra:"ayacucho",img:"carabobo",
+  text:["You are Bolívar again. Spain's last big army in South America lost at Ayacucho in 1824. You lead Gran Colombia, which covers today's Colombia, Venezuela, Ecuador and Panama.","You dream of one strong, united nation. But regions are pulling apart, local generals ignore you, and Congress can't agree on a constitution."],
+  choices:[
+  {t:"Accept a loose union of states",d:"Let each region run itself, as in the United States.",out:["Venezuela, Ecuador and New Granada each write their own rules. Local strongmen called caudillos are delighted.","They stop sending taxes, then they stop sending delegates. The union fades away without a battle."],fact:"Bolívar's rival Santander and his supporters wanted more power for Congress and the regions. Bolívar feared that this would hand the country to local strongmen, who did come to dominate much of Latin America."},
+  {t:"Take the powers of a dictator",d:"Suspend the constitution until the country is stable.",real:1,out:["You rule by decree. That September, assassins break into the palace, and you survive only because your partner, Manuela Sáenz, stalls them while you climb out of a window.","The union splits anyway. In 1830 you resign, sick and bitter, and you die that December at 47. You write that those who served the revolution have plowed the sea."]},
+  {t:"Accept a crown",d:"Become a king. People understand kings.",out:["Your oldest friends can't believe it. They spent 15 years fighting a king, and now they march against another one.","Napoleon did this in France and Iturbide did it in Mexico. Iturbide kept his throne for ten months. You don't last that long."],fact:"Some supporters did talk about a monarchy. Bolívar refused a crown and said that the title of Liberator was better than any other."}]}],
+ end:{title:"You broke the empire, but not the social order",img:"castas",
+  text:"By 1826 Spain has lost all of its mainland American colonies. Brazil separated from Portugal in 1822 with a Portuguese prince as emperor. Most of the new nations call themselves republics, but creole landowners take the place of the Spanish at the top.",
+  gain:["Independence for most of Latin America","The legal casta system was ended in the new nations","Trade opened to countries other than Spain"],
+  lost:["Land and power stayed with creole elites","Caudillos, military strongmen, ruled many countries","Gran Colombia broke up, and slavery lasted into the 1850s in several nations"]},
+ cmp:["Peninsular privilege, the casta system, Spanish control of trade","Nationalism, self-rule, opposition to colonialism","Many independent nations, often ruled by caudillos","Indigenous people, castas, enslaved people, women"]
+}];
+
+/* ---------- Animated scenes, drawn like hand-colored engravings ---------- */
+const g=(c,s,b)=>`<g class="${c}" style="${s}">${b}</g>`, at=(x,y,b,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${b}</g>`;
+const P=(d,f,x="")=>`<path d="${d}" fill="${f}" ${x}/>`, L=(d,c,w=2,x="")=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+const R=(x,y,w,h,f,k="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${k}/>`, C=(x,y,r,f,k="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${k}/>`;
+const T=(x,y,t,z,f,k="")=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" font-family="Libre Caslon Text,Georgia,serif" ${k}>${t}</text>`;
+const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join("");
+const INK="#1a2331";
+function frame(sky,body,line="#1a2331"){return `<svg viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="ln" width="60" height="7" patternUnits="userSpaceOnUse"><path d="M0 3.5h38M44 3.5h12" stroke="${line}" stroke-width=".8" opacity=".3"/></pattern><pattern id="wv" width="46" height="13" patternUnits="userSpaceOnUse"><path d="M0 5q11-6 23 0t23 0" fill="none" stroke="#fff" stroke-width="1.1" opacity=".5"/></pattern><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0v6" stroke="${INK}" stroke-width="1" opacity=".34"/></pattern></defs>${R(0,0,1200,320,sky)}${R(0,0,1200,320,"url(#ln)")}${body}</svg>`}
+const sea=(y,c)=>R(0,y,1200,320-y,c)+g("bob","--bx:14px;--by:0px;--d:3s;--n:3",R(-30,y,1260,320-y,"url(#wv)"));
+const flag=b=>`<svg width="40" height="24" viewBox="0 0 40 24" overflow="hidden">${b}</svg>`;
+const FL={
+ us:R(0,0,40,24,"#fff")+N(6,i=>R(0,i*4,40,2,"#a3232f"))+R(0,0,18,12,"#1d2f5f"),
+ gb:flag(R(0,0,40,24,"#22346b")+L("M0 0L40 24M40 0L0 24","#fff",4)+L("M20 0V24M0 12H40","#fff",8,'stroke-linecap="butt"')+L("M20 0V24M0 12H40","#b0202d",4.5,'stroke-linecap="butt"')),
+ es:R(0,0,40,24,"#b81c2c")+R(0,6,40,12,"#e9b21c"),
+ fr:R(0,0,13.4,24,"#1f3fa8")+R(13.4,0,13.3,24,"#fff")+R(26.7,0,13.3,24,"#c8202f"),
+ white:R(0,0,40,24,"#f7f7f2"),
+ ht:R(0,0,40,12,"#1b2a6b")+R(0,12,40,12,"#c4162a"), ar:R(0,0,40,24,"#8ec1e6")+R(0,8,40,8,"#fff")
+};
+function ship(x,y,s,f,c="#f2efe4"){const m=[44,94,142],sail=(a,b,w,h)=>P(`M${a-w/2} ${b}q${w*.18} ${h*.5} 0 ${h}h${w}q${w*.22} ${-h*.5} 0 ${-h}z`,c,`stroke="${INK}" stroke-width="1"`)+P(`M${a+w*.12} ${b}h${w*.38}q${w*.22} ${h*.5} 0 ${h}h${-w*.38}z`,"url(#hx)");
+ return at(x,y,g("bob","--by:-5px;--r:.9deg;--d:3.2s;--n:3",m.map((a,i)=>L(`M${a} 62V${i==1?-74:-56}`,INK,3)+sail(a,i==1?-62:-46,30,24)+sail(a,i==1?-32:-18,38,30)+sail(a,i==1?4:16,42,30)).join("")+L("M172 52L216 26M142 -56L210 28",INK,2)+P("M0 46Q8 84 32 88H150Q176 82 188 50L160 60H26Z","#5a3a26",`stroke="${INK}" stroke-width="1.5"`)+P("M6 60Q12 84 32 88H150Q168 84 178 66L160 70H24Z","url(#hx)")+N(7,i=>R(38+i*17,68,7,6,INK))+L("M94 -74V-104",INK,2)+at(94,-104,FL[f]||"")),s)}
+/* People: m man, w woman, s soldier. tools: pike, musket, torch, hoe, flag, arms */
+function person(x,y,o={}){const k=o.k||"m",c=o.c||INK,s=o.s||1,i=o.i||0;
+ const tool={pike:L("M9 4L13 -92",INK,2)+P("M10 -90L13.5 -106L17 -90Z","#8b99a6"),musket:L("M7 -18L15 -84",INK,2.6)+L("M15 -84L17 -98","#8b99a6",1.6),torch:L("M8 -34L15 -70","#5a3a26",3)+g("flick","--w:"+(i%5)*.1+"s",P("M15 -70Q6 -80 15 -96Q24 -80 15 -70","#f2a516")+P("M15 -71Q11 -78 15 -86Q19 -78 15 -71","#fff1b0")),hoe:L("M9 2L14 -84M14 -84L2 -80",INK,2.4),flag:L("M9 4V-120",INK,2.4)+at(9,-120,FL[o.f||"fr"],1.3),arms:L("M-5 -42L-15 -66M5 -42L15 -66",c,4)}[o.t]||"";
+ const hat=k=="w"?C(0,-55,7,"#f4f1e6")+C(1,-53,4.6,o.f2||"#c99873"):C(0,-54,5,o.f2||"#c99873")+(o.h=="cap"?P("M-6 -56Q-5 -68 4 -65Q11 -62 8 -54Q2 -59 -6 -56Z","#c8202f"):o.h=="straw"?P("M-12 -56Q0 -60 12 -56L6 -58Q0 -69 -6 -58Z","#d9b65c",`stroke="${INK}" stroke-width=".7"`):k=="s"?P("M-9 -57Q0 -72 9 -57Q0 -61 -9 -57Z",INK):P("M-9 -57Q0 -67 9 -57Q0 -60 -9 -57Z",INK));
+ const body=k=="w"?P("M-5 -47Q0 -50 5 -47L6 -30L14 0H-14L-6 -30Z",c)+P("M2 -48L6 -30L14 0H4Z","url(#hx)"):L("M-3 -22L-5 0M3 -22L6 0",k=="s"?"#f2efe4":INK,5)+P("M-8 -18L-6 -46Q0 -50 6 -46L9 -18Z",c)+P("M1 -48L6 -46L9 -18H2Z","url(#hx)");
+ return at(x,y,g("bob",`--by:-4px;--d:${(.62+(i%4)*.05).toFixed(2)}s;--w:${(i%5)*.11}s;--n:${o.n||8}`,tool+body+hat),s)}
+const COL=["#6d4b3a","#34507a","#7b2f35","#4b5b49","#8a6a35","#3b3f52"];
+const crowd=(x0,x1,y,n,o)=>N(n,i=>{const p=o(i);return person(x0+(x1-x0)*i/(n-1||1)+(i%3)*5,y+(i%2?9:0)+(i%3)*3,{i,c:COL[i%6],s:1.15,...p})});
+const smoke=(x,y,w,r=30,c="#e7e9ea")=>g("puff",`--w:${w}s`,C(x,y,r,c)+C(x+r*.8,y-r*.35,r*.8,c)+C(x-r*.7,y-r*.2,r*.65,c)+C(x,y,r,"url(#hx)",'opacity=".5"'));
+const flame=(x,y,s,w)=>at(x,y,g("rise",`--w:${w}s`,g("flick",`--w:${w}s;--n:14`,P("M0 0Q-26 -16 -10 -44Q-8 -30 0 -62Q16 -38 12 -28Q22 -34 18 -46Q34 -14 0 0Z","#e2601c")+P("M0 0Q-13 -12 0 -36Q15 -12 0 0Z","#ffcf4a"))),s);
+const palm=(x,y,s)=>at(x,y,L("M0 0Q8 -60 -4 -118","#6a4a2c",7)+g("bob","--by:0px;--r:3deg;--d:3s;--n:3",["M-4 -118Q-40 -142 -66 -108Q-36 -124 -4 -118","M-4 -118Q-50 -116 -58 -80Q-38 -108 -4 -118","M-4 -118Q32 -146 60 -110Q30 -126 -4 -118","M-4 -118Q42 -116 50 -80Q30 -108 -4 -118","M-4 -118Q0 -156 26 -158Q8 -140 -4 -118"].map(d=>P(d,"#3f7a45",`stroke="${INK}" stroke-width=".8"`)).join("")),s);
+const hills=(y,c,d)=>P(d||`M0 ${y}Q140 ${y-90} 300 ${y-34}T620 ${y-70}T930 ${y-30}T1200 ${y-78}V320H0Z`,c,`stroke="${INK}" stroke-width="1"`);
+const snow=c=>g("fall","",N(90,i=>{const h=k=>{const v=Math.sin(i*k)*43758.5;return v-Math.floor(v)},x=h(12.9)*1240,y=h(78.2)*320;return C(x.toFixed(0),(y-160).toFixed(0),1.6+(i%3)*.8,c)+C(x.toFixed(0),(y+160).toFixed(0),1.6+(i%3)*.8,c)}));
+const pole=(x,y,h,f,s,cls,st)=>L(`M${x} ${y}V${y-h}`,INK,5)+C(x,y-h,5,"#d9a521")+g(cls,st,at(x+2,y-h+6,`<g stroke="${INK}" stroke-width=".4">${FL[f]}</g>`+R(0,0,40,24,"url(#hx)",'opacity=".4"'),s));
+const mule=(x,y,s,i,load="#b9bec4")=>at(x,y,g("bob",`--by:-3px;--d:.7s;--w:${(i%4)*.12}s;--n:8`,L("M-16 -18L-19 0M-10 -18L-9 0M14 -18L12 0M19 -18L22 0",INK,3.6)+P("M-22 -34Q0 -40 20 -35L32 -50L36 -60L40 -50L50 -42L46 -37L36 -38L26 -20Q0 -14 -22 -20Q-27 -27 -22 -34Z","#6b5646",`stroke="${INK}" stroke-width="1"`)+R(-13,-48,26,16,load,`stroke="${INK}"`)+R(-13,-48,26,16,"url(#hx)")),s);
+const house=(x,y,w,h,c,r="#5b4a44")=>R(x,y-h,w,h,c,`stroke="${INK}" stroke-width="1"`)+P(`M${x-4} ${y-h}L${x+w/2} ${y-h-w*.45}L${x+w+4} ${y-h}Z`,r,`stroke="${INK}"`)+R(x+w*.55,y-h,w*.45,h,"url(#hx)")+N(Math.max(1,Math.floor(h/34)),i=>R(x+w*.2,y-h+10+i*30,8,13,INK)+R(x+w*.62,y-h+10+i*30,8,13,INK));
+function names(list,last){return frame("#3a4150",P("M240 24H960L972 320H228Z","#efe9d8",`stroke="${INK}" stroke-width="2"`)+P("M870 24H960L972 320H880Z","url(#hx)",'opacity=".5"')+T(600,66,"Sent to the guillotine",25,INK,'text-anchor="middle"')+list.map((n,i)=>{const y=112+i*44,w=.5+i*1.1;return g("fd",`--w:${w-.4}s`,T(300,y,n[0],27,INK)+T(900,y,n[1],20,"#4b5866",'text-anchor="end"'))+L(`M292 ${y-8}q${n[0].length*7} -7 ${n[0].length*15.5+10} 1`,"#a3121f",4,`class="dr" pathLength="1" style="--w:${w+.35}s;--d:.4s"`)}).join(""),"#fff")}
+const plantation=(burn)=>frame(burn?"#3a2030":"#bfdde6",(burn?R(0,120,1200,120,"#b8451f",'opacity=".55"'):C(960,70,30,"#f6d271"))+hills(190,burn?"#33283a":"#86ab8c")+R(0,186,1200,134,burn?"#5b3a24":"#a9c069")+at(820,190,P("M-34 0L-22 -86H22L34 0Z",burn?"#6b5a55":"#e8dcc4",`stroke="${INK}" stroke-width="1.5"`)+P("M6 -86H22L34 0H8Z","url(#hx)")+P("M-26 -86L0 -112L26 -86Z","#6d4b3a",`stroke="${INK}"`)+R(-7,-26,14,26,INK)+at(0,-86,g(burn?"":"sp","--r:420deg;--d:9s",C(0,0,80,"none")+N(4,i=>`<g transform="rotate(${i*90+20})">${L("M0 0V-74",INK,3)}${R(0,-72,16,54,burn?"#a08c7c":"#f6f2e6",`stroke="${INK}"`)}</g>`))))+house(910,190,70,44,burn?"#6b5a55":"#eadfcb")+house(990,190,50,34,burn?"#6b5a55":"#eadfcb")+palm(90,250,1.1)+palm(1120,262,1.25)
+ +N(3,r=>N(46,i=>at(150+i*19+(r%2)*9,222+r*38,g("bob",`--by:0px;--r:${burn?2:4}deg;--d:2.4s;--w:${(i%7)*.12}s;--n:3`,L("M0 0L1 -34M0 -20Q8 -32 14 -30M1 -26Q-8 -38 -13 -34",burn?"#2f2a22":["#5f8f3c","#4d7c34","#3f6b2e"][r],2.6)),1)))
+ +(burn?N(22,i=>flame(130+i*44,226+(i%3)*36,.75+(i%4)*.16,.2+i*.16))+flame(820,120,1.3,3.2)+flame(945,160,1.1,3.5)+N(6,i=>smoke(200+i*160,110-(i%2)*30,.8+i*.5,36,"#4a3b44")):person(250,300,{k:"w",t:"hoe",f2:"#6b4630",c:"#7a6a58",n:6})+person(430,312,{t:"hoe",h:"straw",f2:"#6b4630",c:"#8a7a62",i:2,n:6})+person(610,300,{t:"hoe",h:"straw",f2:"#6b4630",c:"#66584a",i:3,n:6})+person(1010,300,{k:"w",t:"hoe",f2:"#6b4630",c:"#7a6a58",i:1,n:6})+at(0,0,"")),burn?"#000":INK);
+const shore=(x=0)=>P(`M${x} 320V232Q${x+90} 206 ${x+190} 226Q${x+270} 244 ${x+330} 320Z`,"#6e7d55",`stroke="${INK}"`)+P(`M${x} 320V250Q${x+160} 240 ${x+270} 320Z`,"url(#hx)");
+
+const SCENES={
+tea:["Boston Harbor, December 16, 1773. Colonists dump 342 chests of British tea into the water.",()=>frame("#2b3d63",C(1010,62,26,"#f3edd2")+N(8,i=>house(20+i*52,206,44,40+(i*23)%40,"#50607c","#333f58"))+sea(206,"#35597a")+ship(560,150,1.35,"gb","#c9cfd4")+ship(900,132,.85,"gb","#aab4bf")+R(0,232,380,14,"#6b4b33",`stroke="${INK}"`)+N(6,i=>R(20+i*66,246,9,74,"#4c3424"))+crowd(40,350,232,8,i=>({k:i%3==1?"w":"m",t:i%3==0?"arms":"",n:9}))+N(3,i=>person(640+i*62,212,{i,c:COL[i+1],t:"arms",s:.9,n:9}))
+ +N(7,i=>{const x=600+i*44,y=268+(i%3)*14;return at(x,y,g("drop",`--x:${-20+i*3}px;--y:${-92-(i%3)*12}px;--r:${-150-i*25}deg;--w:${.5+i*.6}s;--d:.75s`,g("bob",`--by:-4px;--r:5deg;--d:1.8s;--w:${1.3+i*.6}s;--n:3`,R(-15,-12,30,24,"#b98a52",`stroke="${INK}" stroke-width="1.5"`)+L("M-15 -4H15M-4 -12V12",INK,1)))+g("ring",`--w:${1.15+i*.6}s`,L("M-24 8q24 12 48 0M-16 0q-6 -14 -14 -18M16 0q6 -14 14 -18","#fff",2)))}),"#fff")],
+press:["January 1776. Printers race to keep up with demand for Common Sense, Thomas Paine's attack on monarchy.",()=>frame("#d8c9a8",R(0,262,1200,58,"#7a5a3c")+R(0,262,1200,58,"url(#hx)")+at(190,262,R(-76,-214,20,214,"#6b4526",`stroke="${INK}"`)+R(56,-214,20,214,"#6b4526",`stroke="${INK}"`)+R(-88,-222,176,24,"#7d5230",`stroke="${INK}"`)+R(-66,-92,132,16,"#8a6038",`stroke="${INK}"`)+R(-50,-100,100,8,"#f6f2e6",`stroke="${INK}"`)+g("stamp","",R(-6,-198,12,70,"#9aa3aa",`stroke="${INK}"`)+R(-52,-132,104,16,"#4c3424",`stroke="${INK}"`)+L("M0 -164L76 -176","#4c3424",7))+R(-88,-10,176,12,"#6b4526"))+person(330,276,{c:"#34507a",s:1.8,t:"arms",n:9})+L("M400 58Q800 92 1200 50",INK,2)
+ +N(6,i=>at(466+i*126,72-(Math.abs(i-2.5)-2.5)*-1.5+(i%2)*3,g("mv",`--x:${-270-i*126}px;--y:110px;--r:-14deg;--o:0;--w:${.6+i*.75}s;--d:.8s`,g("bob",`--by:0px;--r:1.6deg;--d:2.2s;--w:${1.4+i*.75}s;--n:2`,R(-46,0,92,128,"#f8f5ea",`stroke="${INK}" stroke-width="1.4"`)+T(0,30,"COMMON",15,INK,'text-anchor="middle" font-weight="700"')+T(0,48,"SENSE",15,INK,'text-anchor="middle" font-weight="700"')+N(6,j=>L(`M-32 ${64+j*9}H${j==5?6:32}`,"#6a7480",1.3))+R(-4,-7,8,14,"#b98a52"))))))],
+quill:["Philadelphia, July 1776. Jefferson's argument for independence goes down on paper.",()=>frame("#5b4330",P("M190 14H1010L1026 320H174Z","#f1ead6",`stroke="${INK}" stroke-width="2"`)+P("M920 14H1010L1026 320H930Z","url(#hx)",'opacity=".5"')+T(600,58,"In Congress, July 4, 1776",24,INK,'text-anchor="middle"')+["We hold these truths to be self-evident,","that all men are created equal, that they are","endowed with certain unalienable Rights"].map((t,i)=>g("wipe",`--w:${.3+i*1.5}s;--d:1.35s`,T(250,116+i*52,t,31,"#27324a",'font-style="italic"'))).join("")+L("M690 286q18 -44 30 -8q8 22 22 -14q12 -20 16 8q18 -12 32 -6q20 10 48 -8q-60 30 -148 26","#27324a",3,'class="dr" pathLength="1" style="--w:4.9s;--d:1.2s"')+g("quill","",P("M0 0L10 -24Q40 -96 96 -126Q88 -62 20 -18Z","#fbfaf3",`stroke="${INK}" stroke-width="1.3"`)+L("M0 0Q36 -54 92 -122",INK,1.4)),"#000")],
+delaware:["The Delaware River, Christmas night 1776. About 2,400 soldiers cross through ice and sleet.",()=>frame("#5f7890",hills(150,"#8296a6")+N(30,i=>L(`M${i*42} ${150-(i*37)%34}V${120-(i*53)%40}`,"#3b4956",4)+P(`M${i*42-13} ${140-(i*37)%34}L${i*42} ${88-(i*53)%40}L${i*42+13} ${140-(i*37)%34}Z`,"#4a5c6a"))+sea(168,"#3f5f7c")
+ +[[700,206,.8,3],[260,236,1.05,1.2],[560,282,1.35,0]].map(([x,y,s,w],b)=>at(x,y,g("mv",`--x:${-420-b*60}px;--d:7s;--e:cubic-bezier(.3,.1,.3,1)`,g("bob","--by:-4px;--r:1deg;--d:2.4s;--n:3",crowd(-92,78,-8,6,i=>({k:"s",c:["#27406e","#6a5a44","#7b2f35"][i%3],t:i==3?"flag":i%2?"musket":"",f:"us",s:.82,n:10}))+P("M-136 -22Q-118 18 -80 20H92Q126 14 142 -26L110 -10H-112Z","#4c3424",`stroke="${INK}" stroke-width="1.5"`)+P("M-124 0Q-110 18 -80 20H92Q116 14 130 -4Z","url(#hx)")+[-60,0,60].map((a,i)=>g("row",`--w:${i*.1}s`,L(`M${a} -8L${a-38} 36`,"#8a6038",4))).join(""))),s)).join("")
+ +N(16,i=>at((i*167)%1200,190+(i*61)%126,g("mv",`--x:${150+(i%4)*40}px;--d:8s;--e:linear`,P(`M-34 0L-20 -10L14 -12L36 -2L22 9L-18 10Z`,"#eaf3f7",`stroke="#8fa9ba"`)),.7+(i%3)*.35))+snow("#fff"),"#fff")],
+sail:["New York, November 1783. The last British troops sail away, eight years after the war began.",()=>frame("#f0d9b4",C(940,120,44,"#f3b85a")+sea(186,"#6d95a5")+[[620,120,1,200,0],[800,108,.72,240,.5],[950,104,.55,200,1]].map(([x,y,s,d,w])=>at(0,0,g("mv",`--x:${-d}px;--d:7s;--w:${w}s;--e:cubic-bezier(.3,.2,.3,1)`,ship(x,y,s,"gb")))).join("")+P("M0 320V236Q220 214 420 252Q520 276 560 320Z","#7d8d5c",`stroke="${INK}"`)+P("M0 320V262Q260 244 480 320Z","url(#hx)")+pole(210,244,196,"us",2.5,"mv","--y:130px;--d:2.4s;--w:.6s")+crowd(40,430,262,10,i=>({k:i%3==2?"w":"m",t:i%2?"arms":"",n:10})))],
+women:["October 1789. Thousands of Paris women, furious about bread prices, march to Versailles to confront the king.",()=>frame("#b9c6d2",N(17,i=>house(i*74-20,214,68,70+(i*47)%74,["#d9d3c6","#c9c2b6","#e3ddcf"][i%3],"#55606e"))+R(0,212,1200,108,"#8d8676")+N(60,i=>L(`M${(i*83)%1200} ${226+(i*29)%90}h${14+i%9}`,"#5f5a50",1.4))+g("mv","--x:-420px;--d:7s;--e:linear",at(700,268,g("bob","--by:-1px;--d:.5s;--n:12",L("M-70 -16L26 -34","#8b7a3a",15)+C(0,-8,22,"none",`stroke="#4c3424" stroke-width="6"`)+L("M0 -30V14M-22 -8H22M-15 -23L15 7M15 -23L-15 7","#4c3424",3)),1.1)+crowd(60,620,270,14,i=>({k:i%5==3?"m":"w",h:i%5==3?"cap":"",t:["pike","arms","hoe","","pike","musket"][i%6],c:["#7b2f35","#34507a","#8a6a35","#5a4a68","#a0563c","#47604a"][i%6],s:1.35,n:11}))+crowd(800,1130,266,8,i=>({k:"w",t:["pike","","hoe","arms"][i%4],c:["#34507a","#a0563c","#5a4a68"][i%3],s:1.3,n:11})))+N(70,i=>g("rain",`--w:${(i%10)*.09}s`,L(`M${(i*97)%1230} ${(i*53)%300-20}l-7 22`,"#f2f6f9",1.2))))],
+bastille:["Paris, July 14, 1789. After hours of fighting, the fortress surrenders.",()=>frame("#c9d3d8",R(0,230,1200,90,"#9c8f78")+R(0,230,1200,90,"url(#hx)",'opacity=".5"')+g("","",R(470,96,470,140,"#a89c8c",`stroke="${INK}" stroke-width="1.5"`)+[450,590,740,880].map(x=>R(x,66,84,170,"#b9ad9c",`stroke="${INK}" stroke-width="1.5"`)+R(x+50,66,34,170,"url(#hx)")+N(5,i=>R(x-3+i*19,54,12,14,"#b9ad9c",`stroke="${INK}"`))+N(3,i=>R(x+24,96+i*40,6,18,INK))).join("")+P("M690 236V188Q712 166 734 188V236Z",INK))+pole(780,58,46,"white",1.35,"mv","--y:30px;--o:0;--d:1.2s;--w:5.2s")+N(9,i=>smoke([470,610,760,900,540,690,840,420,960][i],[90,74,80,96,150,206,160,220,214][i],.4+i*.55,26+(i%3)*9))
+ +[[120,292],[330,300]].map(([x,y],i)=>at(x,y,L("M-34 -20L44 -38","#6d7358",15)+C(-4,-8,20,"none",`stroke="#4c3424" stroke-width="6"`)+L("M-4 -28V12M-24 -8H16","#4c3424",3)+g("puff",`--w:${.2+i*1.3}s`,C(70,-46,22,"#f6d271")+C(98,-52,28,"#eceeee")),1)).join("")+crowd(30,470,300,13,i=>({h:i%2?"cap":"",k:i%4==3?"w":i%4==0?"s":"m",t:["musket","pike","arms","pike"][i%4],s:1.25,n:10}))+crowd(980,1170,300,6,i=>({h:"cap",t:i%2?"pike":"musket",s:1.25,n:10})))],
+sunset:["Louis XIV had called himself the Sun King. In January 1793, the sun sets on the French monarchy.",()=>frame("#e9b677",g("mv","--y:-118px;--d:6s;--e:cubic-bezier(.5,0,.4,1)",`<g transform="translate(600 214)">${N(24,i=>`<path d="M-5 -58L0 -${i%2?84:102}L5 -58Z" fill="#d98a1e" transform="rotate(${i*15})"/>`)}${C(0,0,56,"#f6c34a",`stroke="${INK}" stroke-width="1.5"`)}</g>`)+g("fd","--d:5s;--w:1.5s",R(0,0,1200,320,"#2c2f52",'opacity=".58"'))+g("","",R(150,150,900,96,"#c7bba4",`stroke="${INK}" stroke-width="1.5"`)+R(440,122,320,124,"#d3c8b2",`stroke="${INK}" stroke-width="1.5"`)+P("M430 122L600 84L770 122Z","#5b6575",`stroke="${INK}"`)+N(22,i=>R(168+i*40,172,15,32,"#39435a")+R(168+i*40,214,15,24,"#39435a"))+R(150,150,900,96,"url(#hx)"))+R(0,246,1200,74,"#716a56")+R(0,246,1200,74,"url(#hx)")+pole(600,86,66,"fr",1.5,"mv","--y:40px;--o:0;--d:1.4s;--w:4.6s")+crowd(40,1160,304,20,i=>({h:i%3?"cap":"",k:i%4==3?"w":"m",t:i%3==0?"pike":"",c:["#2f3850","#4a3040","#3b4436"][i%3],n:7})))],
+list1:["The Terror, autumn 1793. A queen, a scientist and several reformers are all sent to their deaths.",()=>names([["Marie Antoinette","October 16, 1793"],["Jacques-Pierre Brissot","October 31, 1793"],["Olympe de Gouges","November 3, 1793"],["Madame Roland","November 8, 1793"],["Jean Sylvain Bailly","November 12, 1793"]])],
+list2:["The list grows in 1794, until your own name is on it.",()=>names([["Georges Danton","April 5, 1794"],["Camille Desmoulins","April 5, 1794"],["Antoine Lavoisier","May 8, 1794"],["Princess Élisabeth","May 10, 1794"],["Maximilien Robespierre","July 28, 1794"]])],
+empire:["From republic to empire. In 1804 Napoleon places a crown on his own head.",()=>frame("#d3cfe0",R(0,236,1200,84,"#8f8a78")+R(0,236,1200,84,"url(#hx)",'opacity=".5"')+N(14,i=>`<path d="M600 130L${(600+900*Math.cos(i/13*Math.PI)).toFixed(0)} ${(236-600*Math.sin(i/13*Math.PI)).toFixed(0)}" stroke="#f3df9a" stroke-width="10" opacity=".5"/>`)+at(600,236,P("M-74 0L-48 -96Q0 -116 48 -96L74 0Z","#8a1f2d",`stroke="${INK}"`)+P("M-18 -106L0 -44L18 -106Z","#f2efe4")+P("M10 -108L48 -96L74 0H26Z","url(#hx)")+C(0,-128,22,"#e0b892",`stroke="${INK}"`)+P("M-18 -132Q0 -160 20 -132Q12 -142 -18 -132Z","#4c3424")+g("mv","--y:-130px;--o:0;--d:2.2s;--w:2.8s",P("M-27 -144L-32 -176L-14 -160L0 -184L14 -160L32 -176L27 -144Z","#e2ab25",`stroke="${INK}" stroke-width="1.5"`)+C(0,-184,4,"#c8202f")+C(-32,-176,3.5,"#c8202f")+C(32,-176,3.5,"#c8202f")))
+ +g("mv","--x:-360px;--d:6s;--e:linear",crowd(30,420,294,12,i=>({k:"s",c:"#1f3fa8",t:i==11?"flag":"musket",s:1.3,n:10})))+g("mv","--x:360px;--d:6s;--e:linear",crowd(740,1160,294,12,i=>({k:"s",c:"#1f3fa8",t:i==0?"flag":"musket",s:1.3,n:10}))))],
+cane:["Saint-Domingue, 1780s. The fields look calm in many old pictures. The people forced to work them were not free to leave.",()=>plantation(0)],
+fire:["August 1791. The uprising spreads across the northern plain, one plantation after another.",()=>plantation(1)],
+flags:["1794. Spain and Britain keep slavery. France has abolished it, so you choose France.",()=>frame("#cfe0e4",hills(230,"#7d9f86")+R(0,238,1200,82,"#b7a374")+R(0,238,1200,82,"url(#hx)",'opacity=".4"')+[[250,"es","Spain"],[560,"gb","Britain"]].map(([x,f,n],i)=>pole(x,268,226,f,3.1,"go",`--x:0px;--y:${132}px;--o:0;--d:2.2s;--w:${1+i*1.4}s`)+T(x,304,n,24,INK,'text-anchor="middle"')).join("")+pole(880,268,236,"fr",3.6,"mv","--y:140px;--o:0;--d:2.4s;--w:3.6s")+T(880,304,"France",24,INK,'text-anchor="middle"')+crowd(650,820,272,5,i=>({k:"s",c:"#27406e",f2:"#6b4630",t:"musket",s:1.2,n:10}))+crowd(930,1140,272,6,i=>({k:"s",c:"#27406e",f2:"#6b4630",t:i%2?"arms":"musket",s:1.2,n:10})))],
+fleet:["February 1802. Napoleon's fleet fills the horizon, carrying more than 20,000 soldiers.",()=>navy("fr","#e7cfae")],
+debt:["1825. French warships return with a demand: pay 150 million francs, or face a blockade.",()=>navy("white","#b7c0cf")],
+tree:["\"In overthrowing me, you have cut down only the trunk of the tree of liberty.\" Louverture, 1802",()=>frame("#cdd9dc",hills(178,"#9db3a0")+R(0,186,1200,134,"#6f4f36")+R(0,186,1200,134,"url(#hx)",'opacity=".5"')+P("M574 190Q584 170 580 148H622Q618 172 630 190Z","#7a5635",`stroke="${INK}"`)+P("M580 148Q600 140 622 148Q600 156 580 148Z","#d9b98a",`stroke="${INK}"`)+g("fell","",P("M582 146L588 60H612L620 146Z","#7a5635",`stroke="${INK}"`)+P("M603 60H612L620 146H606Z","url(#hx)")+C(600,36,44,"#47764a",`stroke="${INK}"`)+C(558,56,32,"#47764a",`stroke="${INK}"`)+C(644,54,34,"#3f6b42",`stroke="${INK}"`)+C(612,44,40,"url(#hx)"))
+ +["M590 190Q560 230 470 236T300 290","M596 190Q590 250 520 270T430 312","M604 190Q604 250 606 316","M612 190Q626 246 700 262T800 312","M618 190Q650 226 750 232T930 284","M560 222Q500 214 400 222T210 250","M650 218Q740 206 820 220T1010 244"].map((d,i)=>L(d,"#d8b27c",i>4?5:8,`class="dr" pathLength="1" style="--w:${1.9+i*.22}s;--d:1.6s"`)).join("")
+ +[[210,188],[300,186],[400,188],[510,187],[700,187],[810,188],[910,186],[1010,188],[600,150]].map(([x,y],i)=>at(x,y,g("rise",`--w:${4+i*.22}s;--d:1.1s`,L("M0 0Q4 -30 0 -62","#4d7c34",5)+P("M0 -30Q-26 -34 -32 -56Q-8 -54 0 -30Z","#5f9a48",`stroke="${INK}" stroke-width=".8"`)+P("M0 -42Q24 -44 32 -68Q8 -68 0 -42Z","#6fae52",`stroke="${INK}" stroke-width=".8"`)+P("M0 -58Q-14 -74 0 -90Q14 -74 0 -58Z","#7dbb5c",`stroke="${INK}" stroke-width=".8"`)),i==8?.8:.95)).join(""))],
+newflag:["May 1803. According to tradition, Dessalines rips out the white strip and the blue and red are sewn together.",()=>frame("#f0dcb8",C(150,96,46,"#f2b24c")+hills(236,"#7f9c72")+R(0,246,1200,74,"#a98f5d")+R(0,246,1200,74,"url(#hx)",'opacity=".4"')+L("M410 300V18",INK,8)+C(410,16,9,"#d9a521")+g("bob","--by:0px;--r:.6deg;--d:2.6s;--n:3;transform-origin:0 50%",R(414,30,130,180,"#1b2a6b",`stroke="${INK}"`)+g("go","--x:-130px;--d:1s;--w:3.4s;--e:cubic-bezier(.7,0,.2,1)",R(674,30,130,180,"#c4162a",`stroke="${INK}"`)+R(674,30,130,180,"url(#hx)",'opacity=".35"'))+g("tear","",P("M544 30H674L668 66L676 102L667 140L675 176L670 210H548L552 170L543 132L551 94L544 60Z","#f7f5ec",`stroke="${INK}"`)+P("M620 30H674L668 66L676 102L667 140L675 176L670 210H630Z","url(#hx)",'opacity=".4"'))+L("M544 34V206","#f6e7c0",4,'stroke-dasharray="9 8" class="fd" style="--w:4.6s;--d:.6s"'))+crowd(40,360,296,9,i=>({k:i%4==2?"w":"s",c:["#27406e","#7b2f35","#8a6a35"][i%3],f2:["#6b4630","#9a6a48"][i%2],t:i%2?"arms":"musket",s:1.25,n:11}))+crowd(840,1150,296,9,i=>({k:i%4==1?"w":"s",c:["#27406e","#7b2f35","#8a6a35"][i%3],f2:["#9a6a48","#6b4630"][i%2],t:i%2?"musket":"arms",s:1.25,n:11})))],
+silver:["Potosí, in today's Bolivia. Silver dug by Indigenous workers travels by animal and by ship to Spain.",()=>frame("#d9e3e2",P("M120 250L400 26Q424 14 448 28L760 250Z","#b0693f",`stroke="${INK}" stroke-width="1.5"`)+P("M430 20Q440 22 448 28L760 250H520Z","url(#hx)")+N(12,i=>P(`M${300+(i*71)%300} ${236-(i*43)%130}q7 -12 14 0v6h-14z`,INK))+sea(236,"#5f92a6")+P("M0 320V236H800Q900 244 930 320Z","#c3a56b",`stroke="${INK}"`)+P("M0 320V268H820Q880 280 900 320Z","url(#hx)",'opacity=".6"')+ship(950,158,1.1,"es")+g("mv","--x:-460px;--d:8s;--e:linear",N(6,i=>mule(130+i*116,284+(i%2)*8,1.15,i)+(i%2?person(188+i*116,290,{c:"#8c4a36",h:"straw",i,t:"hoe",s:1.15,n:12}):""))))],
+bell:["Dolores, Mexico, before dawn on September 16, 1810. Hidalgo rings the church bell.",()=>frame("#33406b",g("fd","--d:6s;--w:1s",R(0,0,1200,320,"#f0b36a",'opacity=".62"'))+hills(250,"#4f5f6a")+at(600,262,R(-120,-150,240,150,"#d9b58c",`stroke="${INK}" stroke-width="1.5"`)+P("M-120 -150Q0 -200 120 -150Z","#c79d72",`stroke="${INK}"`)+R(20,-150,100,150,"url(#hx)")+P("M-24 0V-62Q0 -92 24 -62V0Z","#4c3424",`stroke="${INK}"`)+R(-44,-250,88,78,"#d9b58c",`stroke="${INK}" stroke-width="1.5"`)+P("M-28 -174V-216Q0 -246 28 -216V-174Z","#3a3350")+P("M-50 -250Q0 -282 50 -250Z","#c79d72",`stroke="${INK}"`)+g("swing","",P("M-17 -186Q-13 -192 -12 -208Q0 -224 12 -208Q13 -192 17 -186Z","#d9a521",`stroke="${INK}" stroke-width="1.4"`)+C(0,-183,4,INK)))+N(4,i=>g("ring",`--w:${.3+i*1.2}s;--d:1.8s;transform-origin:600px 64px;transform-box:view-box`,L("M520 24Q494 64 520 104M680 24Q706 64 680 104M492 4Q452 64 492 124M708 4Q748 64 708 124","#fff3cf",4)))
+ +R(0,262,1200,58,"#7b6748")+R(0,262,1200,58,"url(#hx)",'opacity=".5"')+g("mv","--x:-300px;--d:6s;--w:1s",crowd(30,450,298,12,i=>({h:"straw",k:i%4==2?"w":"m",t:["torch","hoe","pike"][i%3],f2:"#a06c45",s:1.25,n:11})))+g("mv","--x:300px;--d:6s;--w:1s",crowd(760,1170,298,12,i=>({h:"straw",k:i%4==1?"w":"m",t:["hoe","torch","pike"][i%3],f2:"#a06c45",s:1.25,n:11}))),"#fff")],
+retreat:["Late 1810. Hidalgo's army turns away from Mexico City, and thousands of followers go home.",()=>frame("#e5c4a4",hills(196,"#9a8fa8")+N(9,i=>house(850+i*38,236,34,36+(i*31)%30,"#e0cdb0","#a3573c"))+at(1000,236,R(-60,-84,120,84,"#d9c09c",`stroke="${INK}"`)+R(-72,-134,34,134,"#d9c09c",`stroke="${INK}"`)+R(38,-134,34,134,"#d9c09c",`stroke="${INK}"`)+P("M-76 -134Q-55 -166 -34 -134ZM34 -134Q55 -166 76 -134Z","#a3573c",`stroke="${INK}"`)+P("M-32 -84Q0 -130 32 -84Z","#c9a24c",`stroke="${INK}"`)+R(10,-84,50,84,"url(#hx)"))+R(0,236,1200,84,"#b39a6c")+R(0,236,1200,84,"url(#hx)",'opacity=".5"')+g("mv","--x:300px;--d:7s;--e:linear",N(18,i=>g(i%3?"go":"",`--x:${-60-(i%4)*30}px;--o:0;--w:${2+(i%6)*.6}s;--d:2.4s`,person(60+i*42,276+(i%3)*14,{i,h:"straw",k:i%5==3?"w":"m",c:COL[i%6],t:["hoe","","pike"][i%3],f2:"#a06c45",s:1.25,n:11})))))],
+voyage:["1816. Ships, guns and volunteers from free Haiti set out to help liberate South America.",()=>frame("#cfe3e6",C(1040,70,32,"#f6d271")+hills(206,"#7fa083","M0 206V120Q120 40 250 130T470 206Z")+sea(206,"#4d8aa0")+palm(70,236,.95)+palm(230,232,.75)+g("mv","--x:-420px;--d:8s;--e:cubic-bezier(.3,.2,.4,1)",ship(760,146,1.25,"ht")+ship(540,132,.85,"ht")+ship(1010,124,.7,"ht")))],
+andes:["January and February 1817. The Army of the Andes climbs passes more than 12,000 feet high.",()=>frame("#a9c3d8",P("M0 250L130 90L210 160L330 40L450 170L560 70L690 190L820 50L930 150L1050 60L1200 200V320H0Z","#8ba0b8",`stroke="${INK}"`)+P("M130 90L170 126L140 134L118 116ZM330 40L372 86L338 104L300 82ZM560 70L602 110L566 124L528 108ZM820 50L862 92L822 108L786 88ZM1050 60L1094 98L1052 112L1014 92Z","#fff")+P("M330 40L450 170L400 250H330ZM820 50L930 150L900 250H820Z","url(#hx)")+P("M0 320V286L240 238L520 214L800 168L1200 118V320Z","#e8eef2",`stroke="${INK}"`)+P("M0 320V300L240 262L520 244L800 204L1200 160V320Z","url(#hx)",'opacity=".6"')
+ +g("climb","",N(13,i=>{const x=150+i*76,y=x<240?286-(x)*.2:x<520?238-(x-240)*.086:x<800?214-(x-520)*.164:168-(x-800)*.125;return i%4==2?mule(x,y+5,.9,i,"#a06c45"):person(x,y+6,{k:"s",i,c:["#27406e","#8a3a32","#46566b"][i%3],f2:i%2?"#6b4630":"#c99873",t:i%4==0?"flag":"musket",f:"ar",s:.95,n:13})}))+snow("#fff"))],
+split:["1830 and 1831. Gran Colombia breaks into three countries. The map is simplified.",()=>frame("#9cc1cf",R(0,0,1200,320,"url(#wv)")+g("go","--x:120px;--y:-6px;--d:2.2s;--w:2s;--e:cubic-bezier(.7,0,.2,1)",P("M610 34L586 92L622 138L676 158L692 204L756 194L812 152L836 100L780 60L694 52L648 62Z","#e2a300",`stroke="${INK}" stroke-width="2"`)+T(712,122,"Venezuela",23,INK,'text-anchor="middle"'))+g("go","--x:-110px;--y:10px;--d:2.2s;--w:2.6s;--e:cubic-bezier(.7,0,.2,1)",P("M448 178L414 212L408 254L438 292L486 276L532 238L486 212Z","#c65a4a",`stroke="${INK}" stroke-width="2"`)+T(466,246,"Ecuador",19,INK,'text-anchor="middle"'))+P("M462 70L420 44L376 58L384 70L420 62L440 86L464 116L448 178L486 212L532 238L580 250L634 282L668 226L676 158L622 138L586 92L610 34L548 26L500 44Z","#4f76b8",`stroke="${INK}" stroke-width="2"`)+T(558,168,"New Granada",21,"#fff",'text-anchor="middle"')+g("fo","--w:1.6s;--d:.9s",T(250,170,"Gran Colombia",28,INK,'text-anchor="middle" font-weight="700"')))]
+};
+function navy(f,sky){return frame(sky,sea(190,"#4f7f95")+N(9,i=>{const s=[.95,.8,.7,.5,.46,.42,.36,.34,.3][i],x=[470,730,960,400,640,880,1090,560,800][i],y=190-84*s+[52,34,40,8,6,8,6,0,0][i];return g("mv",`--x:${240+i*16}px;--o:0;--d:4.5s;--w:${((8-i)*.42).toFixed(2)}s`,ship(x,y,s,f))})+shore()+at(110,232,R(-74,-58,120,62,"#b9a78c",`stroke="${INK}"`)+N(5,i=>R(-74+i*26,-70,15,14,"#b9a78c",`stroke="${INK}"`))+R(0,-58,46,62,"url(#hx)"))+person(196,244,{k:"s",c:"#27406e",f2:"#6b4630",s:1.4,t:f=="fr"?"musket":"",n:10})+person(240,252,{k:"s",c:"#27406e",f2:"#6b4630",s:1.4,i:2,n:10}))}
+function stage(k){const s=SCENES[k];if(!s)return "";return `<figure class="stage"><div role="img" aria-label="Animated drawing. ${s[0].replace(/"/g,"&quot;")}">${s[1]()}</div><figcaption><span>${s[0]}</span><button data-go="motion">Skip to the end</button></figcaption></figure>`}
+
+const KEY="revolution-game-1",app=document.getElementById("app");
+let save={step:{},alts:{},done:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.step&&s.alts&&s.done)save=s}catch(e){}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}}
+function rev(id){return REVS.find(r=>r.id===id)}
+function progress(r){return save.done[r.id]?1:(save.step[r.id]||0)/r.steps.length}
+
+/* A pleated ribbon cockade. One section fills in for every decision made. */
+function cockade(r,amount,was=amount){
+  const n=40,on=Math.round(n*amount),old=Math.round(n*was),rings=[[98,68],[68,40],[40,15]];
+  let s="";
+  const pt=(a,d)=>(100+d*Math.sin(a)).toFixed(1)+" "+(100-d*Math.cos(a)).toFixed(1);
+  for(let i=0;i<n;i++){
+    const a=i/n*2*Math.PI,b=(i+1)/n*2*Math.PI,m=(a+b)/2;
+    rings.forEach((g,k)=>{
+      const lit=i<on,nw=lit&&i>=old?` class="new" style="--w:${.3+(i-old)*.05}s"`:"",d=`M${pt(a,g[0]-3)}L${pt(m,g[0])}L${pt(b,g[0]-3)}L${pt(b,g[1]-3)}L${pt(a,g[1]-3)}Z`;
+      s+=(lit&&!nw?"":`<path d="${d}" fill="#fff"/>`)+`<path${nw} d="${d}" fill="${r.cols[k]}" fill-opacity="${lit?1:.2}" stroke="${lit?"rgba(0,0,0,.28)":"#9aa8b5"}" stroke-width=".7"/>`;
+      if(lit&&i%2)s+=`<path${nw} d="${d}" fill="rgba(0,0,0,.14)"/>`;
+    });
+  }
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">${s}<circle cx="100" cy="100" r="15" fill="${r.tint}" stroke="#fff" stroke-width="2"/></svg>`;
+}
+/* Picture addresses. Most load straight from Wikimedia; "v" is a backup address. */
+const WM="https://upload.wikimedia.org/wikipedia/commons/",WC="https://commons.wikimedia.org/wiki/";
+for(const k in IMG){const p=IMG[k],path=p.h[0]+"/"+p.h+"/"+p.q,big=n=>p.w&&(p.w<=n||p.l)?WM+path:WM+"thumb/"+path+"/"+n+"px-"+p.q+(/svg$/.test(p.q)?".png":""),fp=n=>WC+"Special:FilePath/"+p.q+"?width="+n;
+  p.u=p.w?big(960):fp(960);p.v=p.w?fp(960):big(960);p.t=p.w?big(330):fp(330);p.p=WC+"File:"+p.q}
+for(const k of ["louis","robesend","ayacucho"]){const p=IMG[k];p.u=p.t=p.v="pics/"+k+".jpg"}
+function picture(k){const p=IMG[k];return `<figure><button class="zoom" data-go="zoom" data-k="${k}" aria-label="Enlarge picture. ${p.a}"><img src="${p.u}" data-k="${k}" alt="" referrerpolicy="no-referrer"></button><figcaption>${p.c}</figcaption></figure>`}
+const side=(...k)=>`<div class="side">${k.filter(Boolean).map(picture).join("")}</div>`;
+function thumb(k){const p=IMG[k];return `<button class="zoom" data-go="zoom" data-k="${k}" aria-label="Enlarge picture. ${p.a}"><img src="${p.t}" data-k="${k}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`}
+/* If a picture fails, try its second address, then show a link to it instead. */
+app.addEventListener("error",e=>{
+  const i=e.target;if(i.tagName!=="IMG")return;
+  const p=IMG[i.dataset.k];
+  if(i.closest(".faces")&&i.dataset.again){i.remove();return}
+  if(!i.dataset.again){i.dataset.again=1;i.src=p.v;return}
+  const d=document.createElement("div");d.className="noimg";
+  d.innerHTML=`${p.a} <a href="${p.p}" target="_blank" rel="noopener">See this picture on Wikimedia Commons</a>`;
+  (i.closest(".zoom")||i).replaceWith(d);
+},true);
+
+function show(html,r){
+  document.documentElement.style.setProperty("--tint",r?r.tint:"#1d2f5f");
+  app.innerHTML=html;
+  window.scrollTo(0,0);
+  const h=app.querySelector("h1,h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+  motion();
+}
+/* Scenes play once and stop. People who prefer less motion see the finished picture. */
+let run=0;
+function motion(again){
+  const st=app.querySelector(".stage");if(!st||!st.getAnimations)return;
+  const b=st.querySelector("button"),all=st.getAnimations({subtree:true});
+  if(again&&all.some(a=>a.playState==="running")){all.forEach(a=>a.finish());return}
+  const me=++run;
+  if(again)all.forEach(a=>{a.cancel();a.play()});
+  else if(matchMedia("(prefers-reduced-motion:reduce)").matches)all.forEach(a=>a.finish());
+  b.textContent="Skip to the end";
+  Promise.all(all.map(a=>a.finished)).then(()=>{if(me===run)b.textContent="Play animation again"}).catch(()=>{});
+}
+const big=document.getElementById("big");
+function zoom(k){const p=IMG[k];big.innerHTML=`<img src="${p.u}" alt="${p.a}" referrerpolicy="no-referrer"><p>${p.c}</p><button>Close picture</button>`;big.querySelector("img").onerror=e=>{e.target.onerror=null;e.target.src=p.v};big.showModal()}
+big.addEventListener("click",e=>{if(e.target===big||e.target.tagName==="BUTTON")big.close()});
+function bar(r,note,was){return `<header class="bar"><div>${cockade(r,progress(r),was)}<div><strong>${r.name}</strong><span>${note}</span></div><button data-go="home">All revolutions</button></div></header>`}
+const paras=a=>a.map(t=>`<p>${t}</p>`).join("");
+
+let first=1;
+function home(){
+  show(`<main class="wrap home ${first?"first":""}"><h1>What would you risk to change your country?</h1>
+  <p class="lede">You will lead four revolutions between 1775 and 1830. Find out why people are angry, then decide what to do about it. Good intentions do not always lead to good endings.</p>
+  <div class="picks">${REVS.map(r=>{
+    const st=save.step[r.id]||0,d=save.done[r.id];
+    return `<button class="pick" data-go="why" data-r="${r.id}">${cockade(r,progress(r)||0)}<b>${r.name}</b><small>${r.dates}</small><small>${r.roles}</small><span class="faces">${r.faces.map(k=>`<img src="${IMG[k].t}" data-k="${k}" alt="" referrerpolicy="no-referrer">`).join("")}</span><u>${d?"Play again":st?"Continue":"Start"}</u></button>`}).join("")}</div>
+  <div class="how"><p>Each ribbon badge is a cockade. Revolutionaries wore them to show which side they were on. Yours fills with color as you make decisions. Pictures turn gray when you choose something that did not really happen. Select any picture to see it larger.</p><button class="go" data-go="compare">Compare the revolutions</button></div></main>`);
+  first=0;
+}
+function why(r){
+  if(save.done[r.id]){save.step[r.id]=0;keep()}
+  const st=save.step[r.id]||0;
+  show(`${bar(r,r.dates)}${stage(r.scene)}<main class="wrap scene">${side(r.img)}<div><h2>${r.whyTitle}</h2><p>${r.why}</p>
+  <h3>Who is upset, and why</h3><div class="groups">${r.groups.map((x,i)=>`<div class="group">${thumb(r.gp[i])}<div><b>${x[0]}</b>${x[1]}</div></div>`).join("")}</div>
+  <div class="fact"><h3>The big idea: ${r.idea[0].charAt(0).toLowerCase()+r.idea[0].slice(1)}</h3><p>${r.idea[1]}</p></div>
+  <button class="go" data-go="step" data-r="${r.id}" data-s="${st}">${st?"Continue to decision "+(st+1):"Make your first decision"}</button></div></main>`,r);
+}
+function step(r,i){
+  const s=r.steps[i];
+  show(`${bar(r,`Decision ${i+1} of ${r.steps.length}`)}<main class="wrap scene">${side(s.img)}<div><p class="where">${s.who}, ${s.when}</p><h2>${s.title}</h2>${paras(s.text)}
+  <h3>What will you do?</h3>${s.choices.map((c,j)=>`<button class="choice" data-go="pick" data-r="${r.id}" data-s="${i}" data-c="${j}"><b>${c.t}</b><span>${c.d}</span></button>`).join("")}</div></main>`,r);
+}
+function pick(r,i,j){
+  const was=progress(r);
+  const s=r.steps[i],c=s.choices[j],last=i===r.steps.length-1;
+  if(c.real){save.step[r.id]=Math.max(save.step[r.id]||0,i+1)}else save.alts[r.id+i+j]=1;
+  keep();
+  const next=last?`<button class="go" data-go="end" data-r="${r.id}">See how it ends</button>`:`<button class="go" data-go="step" data-r="${r.id}" data-s="${i+1}">Go to decision ${i+2}</button>`;
+  show(`${bar(r,`Decision ${i+1} of ${r.steps.length}`,was)}${c.real?stage(s.scene):""}<main class="wrap scene ${c.real?"":"alt"}">${c.real?side(s.after||s.img,s.extra):side(s.img)}<div>
+  <p class="verdict ${c.real?"r":"a"}">${c.real?"This is what really happened":"This could have happened, but it did not"}</p><h2>${c.t}</h2>${paras(c.out)}
+  ${c.real?"":`<div class="fact"><h3>What we know from history</h3><p>${c.fact}</p></div>`}
+  ${c.real?next+`<button class="go plain" data-go="step" data-r="${r.id}" data-s="${i}">Try another choice</button>`:`<button class="go" data-go="step" data-r="${r.id}" data-s="${i}">Go back and choose again</button>`}</div></main>`,r);
+}
+function end(r){
+  save.done[r.id]=1;keep();
+  const all=r.steps.reduce((n,s)=>n+s.choices.filter(c=>!c.real).length,0);
+  const got=Object.keys(save.alts).filter(k=>k.startsWith(r.id)).length,e=r.end;
+  show(`${bar(r,"How it ended")}${stage(e.scene)}<main class="wrap scene">${e.img?side(e.img)+"<div>":'<div style="grid-column:1/-1">'}<h2>${e.title}</h2><p>${e.text}</p>
+  <div class="tally"><div><h3>What changed</h3><ul>${e.gain.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h3>What went wrong or stayed the same</h3><ul>${e.lost.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+  <p style="margin-top:20px">You explored ${got} of the ${all} endings that did not happen.</p>
+  <button class="go" data-go="home">Choose another revolution</button><button class="go plain" data-go="compare">Compare the revolutions</button></div></main>`,r);
+}
+function compare(){
+  const heads=["Why people were angry","Main ideas","What came next","Who was left out"];
+  show(`<main class="wrap compare"><h2>Compare the revolutions</h2><p>Each row fills in when you finish that revolution.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table><thead><tr><th>Revolution</th>${heads.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${REVS.map(r=>`<tr><th>${r.name}<br><span style="font-weight:400">${r.dates}</span></th>${save.done[r.id]?r.cmp.map(x=>`<td>${x}</td>`).join(""):`<td class="wait" colspan="4">Finish this revolution to fill in the row.</td>`}</tr>`).join("")}</tbody></table></div>
+  <h3>Questions to discuss or write about</h3><ol>
+  <li>Which revolution changed society the most, and which mostly changed who was in charge? Use evidence from at least two.</li>
+  <li>How did one revolution influence another? Trace one idea, person or event between them.</li>
+  <li>Washington gave up power. Robespierre, Louverture and Bolívar held on to it. What was different about the problems they faced?</li>
+  <li>Choose a picture that was made long after the event it shows. How might the artist's purpose or point of view shape what you see?</li></ol>
+  <button class="go" data-go="home">Back to all revolutions</button><button class="go plain" data-go="reset">Clear my progress</button></main>`);
+}
+app.addEventListener("click",e=>{
+  const b=e.target.closest("[data-go]");if(!b)return;
+  const d=b.dataset,r=d.r&&rev(d.r);
+  if(d.go==="zoom")zoom(d.k);
+  if(d.go==="motion")motion(1);
+  if(d.go==="home")home();
+  if(d.go==="why")why(r);
+  if(d.go==="step")step(r,+d.s);
+  if(d.go==="pick")pick(r,+d.s,+d.c);
+  if(d.go==="end")end(r);
+  if(d.go==="compare")compare();
+  if(d.go==="reset"){save={step:{},alts:{},done:{}};keep();compare()}
+});
+home();
+</script>
+</body>
+</html>
